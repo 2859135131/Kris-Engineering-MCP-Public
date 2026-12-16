@@ -8,6 +8,7 @@
 
 ## 检查 / Checklist
 
+- [ ] 已逐条核对作者及共同作者，代推未替换署名；如使用 AI，已收到上传前署名提醒（不贴邮箱） / Authorship and co-authorship checked; AI pre-push reminder received if applicable (no emails)
 - [ ] 每种软件使用独立的 `MCP/` 一级目录，更新沿用原目录 / One direct folder per application, reused for updates
 - [ ] 固定源码版本并核对授权 / Source revision pinned and licensing reviewed
 - [ ] 更新中英文目录及配置说明 / Both catalogs and setup instructions updated

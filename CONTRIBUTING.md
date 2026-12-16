@@ -2,6 +2,14 @@
 
 [中文首页](README.md) · [English](#english)
 
+## 贡献署名与代推
+
+GitHub 按提交中的作者邮箱关联账号。拥有写权限或负责推送，不会自动获得这次代码的作者署名。例如甲开发、乙代推，作者应保留甲，推送者是乙；若乙直接推送甲已有的提交，提交者也不会因此改变。
+
+1. 提交前用 `git var GIT_AUTHOR_IDENT` 和 `git var GIT_COMMITTER_IDENT` 在本机检查身份。配置有误时，只在当前仓库用 `git config --local user.name` 和 `git config --local user.email` 设置自己的信息。可从 [GitHub 邮箱设置](https://github.com/settings/emails) 复制本人的 noreply 地址，不要照抄别人的配置。
+2. 推送前核对实际提交。以已有的 `origin/main` 为例，执行 `git fetch origin main` 后，在本机查看 `git log --format=fuller origin/main..HEAD`。确认每条提交的作者及[共同作者](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors)。不要把包含邮箱的原始输出贴进 PR。
+3. 使用 AI 时，要求它按 [仓库规则](AGENTS.md) 在上传前列出署名和预计推送账号。不确定时先确认；已推送的错误请联系维护者，不要自行强推。
+
 ## 推荐一个 MCP
 
 提交建议时不用上传代码。可以通过[收录建议](https://github.com/2859135131/XJTU-Engineering-MCP-Public/issues/new?template=server.md)提供源码、用途、许可证、适用版本、写入风险和一条可复现的验证步骤。无需加入协作者名单。请通过 Fork 和 Pull Request 提交代码，由维护者审核。
@@ -38,6 +46,8 @@ EXAMPLE_OUTPUT_ROOT = "<separate-output-directory>"
 ```
 
 ## English
+
+**Check attribution before pushing.** Write access and pushing do not confer authorship. Preserve the actual authors and confirmed co-authors when submitting on their behalf. Use a GitHub-linked email, preferably your own GitHub noreply address. Check the effective Git identities and the outgoing commits locally. AI assistants must show the user a privacy-safe attribution summary before upload and pause on unresolved mismatches. See [repository rules](AGENTS.md).
 
 **Follow the [repository privacy rules](AGENTS.md) before every submission.** Sanitize the hub copy only, leaving private originals untouched. Scan the staged snapshot for secrets and manually check examples, attachments and metadata for personal paths, internal identifiers, project data and private templates. Stop if unsure and [report privately](SECURITY.md). Describe coverage, results and gaps in the PR without disclosing sensitive values.
 

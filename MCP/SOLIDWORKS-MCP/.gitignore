@@ -1,0 +1,15 @@
+.ruff_cache/
+.pytest_cache/
+work/
+output/
+*.zip
+*.step
+*.stp
+*.sldprt
+*.sldasm
+*.slddrw
+*.x_t
+*.x_b
+*.stl
+*.iges
+*.igs

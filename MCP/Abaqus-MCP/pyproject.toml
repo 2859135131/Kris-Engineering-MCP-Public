@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "abaqus-mcp"
+version = "0.1.0"
+description = "Read-only Abaqus ODB inspection and native Viewer figure export over MCP"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["mcp>=1.27,<2"]
+
+[project.optional-dependencies]
+plate = ["numpy>=1.26,<2.4", "numba>=0.61", "Pillow>=10", "matplotlib>=3.8"]
+
+[project.scripts]
+abaqus-mcp = "abaqus_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/abaqus_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

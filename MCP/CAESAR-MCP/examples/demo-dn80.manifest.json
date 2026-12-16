@@ -1,0 +1,92 @@
+{
+  "format": "CAESAR II Data Matrix 12E13.6",
+  "source_document": "https://docs.hexagonppm.com/r/en-US/CAESAR-II-Users-Guide/Version-12/337062?contentId=IZaAji3DPqolkKG5yeLDkw",
+  "source_pipe": "/MCP-DEMO-DN80",
+  "units": "mm",
+  "axis_mapping": "X=E, Y=U, Z=-N（右手坐标系，Y 轴竖直）",
+  "fields": [
+    "ELMT",
+    "N1",
+    "N2",
+    "DX",
+    "DY",
+    "DZ",
+    "DIAM",
+    "THK",
+    "ANCH",
+    "BEND",
+    "BRAD",
+    "RIGID"
+  ],
+  "ready_for_stress_analysis": false,
+  "caesar_import_verified": false,
+  "required_before_analysis": [
+    "材料及材料库编号",
+    "温度、压力及计算工况",
+    "应力规范与适用版本",
+    "支吊架、锚固、间隙、摩擦及边界条件",
+    "阀门等刚性段重量及重心",
+    "三通/支管座 SIF 和柔性、异径管专用定义",
+    "保温、介质密度、腐蚀裕量及设备接管载荷"
+  ],
+  "section_input_source": "调用方显式提供；未从公称通径推测外径或壁厚",
+  "absolute_origin_note": "Data Matrix 只传递增量；原始绝对节点坐标保存在此清单中。",
+  "model": {
+    "nodes": [
+      {
+        "node": 10,
+        "e3d_enu_mm": [
+          -1000.0,
+          2000.0,
+          5000.0
+        ],
+        "caesar_xyz_mm": [
+          -1000.0,
+          5000.0,
+          -2000.0
+        ]
+      },
+      {
+        "node": 20,
+        "e3d_enu_mm": [
+          -1000.0,
+          2000.0,
+          7500.0
+        ],
+        "caesar_xyz_mm": [
+          -1000.0,
+          7500.0,
+          -2000.0
+        ]
+      }
+    ],
+    "elements": [
+      {
+        "values": [
+          1,
+          10,
+          20,
+          0.0,
+          2500.0,
+          0.0,
+          88.9,
+          4.0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "source": "/MCP-DEMO-DN80-B1 管材",
+        "nominal_bore_mm": 80.0
+      }
+    ],
+    "sections": [
+      {
+        "nominal_bore_mm": 80.0,
+        "outside_diameter_mm": 88.9,
+        "wall_thickness_mm": 4.0
+      }
+    ],
+    "mapping_notes": []
+  }
+}

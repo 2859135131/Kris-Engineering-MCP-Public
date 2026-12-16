@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "caesar-ii": {
+      "command": "C:/example/MCP/CAESAR-MCP/.venv/Scripts/python.exe",
+      "args": [
+        "C:/example/MCP/CAESAR-MCP/server.py"
+      ]
+    }
+  }
+}

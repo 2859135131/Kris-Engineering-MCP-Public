@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "aveva-e3d": {
+      "command": "C:/example/MCP/E3D-MCP/.venv/Scripts/python.exe",
+      "args": ["C:/example/MCP/E3D-MCP/server.py"]
+    }
+  }
+}

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# 原生定宽/制表符回归样本须保留空白与字节；这些空白属于数据格式。
+tests/fixtures/*.ntxt -text -whitespace
+tests/fixtures/*.out -text -whitespace
+examples/*.txt -text -whitespace

@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "starccm": {
+      "command": "C:/path/to/starccm-mcp/.venv/Scripts/python.exe",
+      "args": ["-m", "starccm_mcp.server"],
+      "env": {
+        "STARCCM_EXECUTABLE": "C:/Program Files/Siemens/STAR-CCM+/star/bin/starccm+.bat",
+        "STARCCM_ALLOWED_ROOTS": "[\"D:/CFD/cases\"]",
+        "STARCCM_OUTPUT_ROOT": "D:/CFD/results/starccm-mcp",
+        "PYTHONUTF8": "1"
+      }
+    }
+  }
+}

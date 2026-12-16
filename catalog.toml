@@ -1,0 +1,56 @@
+[abaqus]
+name = "Abaqus"
+path = "MCP/Abaqus-MCP"
+category = "有限元分析 / Finite elements"
+repo = "2859135131/Kris-Engineering-MCP-Public"
+revision = "ff2da914db344aa22fc802b61a4d72e582f7c695"
+module = "abaqus_mcp.server"
+
+[abaqus.env]
+ABAQUS_EXECUTABLE = "<path-to-abaqus.bat>"
+ABAQUS_ALLOWED_ROOTS = '["<absolute-odb-directory>"]'
+ABAQUS_OUTPUT_ROOT = "<separate-output-directory>"
+ABAQUS_TIMEOUT_SECONDS = "900"
+
+[starccm]
+name = "STAR-CCM+"
+path = "MCP/STAR-CCM-MCP"
+category = "计算流体力学 / Computational fluid dynamics"
+repo = "2859135131/Kris-Engineering-MCP-Public"
+revision = "f7bcf8842c7ca4ca1157d2e62b94cdd5b359b9e2"
+module = "starccm_mcp.server"
+
+[starccm.env]
+STARCCM_EXECUTABLE = "<path-to-starccm+.bat>"
+STARCCM_ALLOWED_ROOTS = '["<absolute-sim-directory>"]'
+STARCCM_OUTPUT_ROOT = "<separate-output-directory>"
+PYTHONUTF8 = "1"
+
+[caesar-ii]
+name = "CAESAR II"
+path = "MCP/CAESAR-MCP"
+category = "管道应力分析 / Pipe stress"
+repo = "2859135131/Kris-Engineering-MCP-Public"
+revision = "bae567e066b59f9e7dd64d2498d076faa6be555a"
+
+[caesar-ii.env]
+CAESAR_INSTALL_DIR = "<caesar-install-directory>"
+CAESAR_JOBS_DIR = "<writable-job-directory>"
+
+[aveva-e3d]
+name = "AVEVA E3D"
+path = "MCP/E3D-MCP"
+category = "三维管道设计 / 3D piping design"
+repo = "2859135131/Kris-Engineering-MCP-Public"
+revision = "ca515dbe295129bc466b08e86cab8e5c4d2b9414"
+
+[solidworks]
+name = "SOLIDWORKS"
+path = "MCP/SOLIDWORKS-MCP"
+category = "机械设计 / Mechanical design"
+repo = "2859135131/Kris-Engineering-MCP-Public"
+revision = "65a74a5a1e4389c0f0f9b98916133cded2462c63"
+
+[solidworks.env]
+PYTHONUTF8 = "1"
+PYTHONUNBUFFERED = "1"

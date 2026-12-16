@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "abaqus": {
+      "command": "C:/tools/abaqus-mcp/.venv/Scripts/python.exe",
+      "args": ["-m", "abaqus_mcp.server"],
+      "env": {
+        "ABAQUS_EXECUTABLE": "C:/SIMULIA/Commands/abaqus.bat",
+        "ABAQUS_ALLOWED_ROOTS": "[\"D:/simulation-results\"]",
+        "ABAQUS_OUTPUT_ROOT": "D:/figure-exports/abaqus",
+        "ABAQUS_TIMEOUT_SECONDS": "900"
+      }
+    }
+  }
+}

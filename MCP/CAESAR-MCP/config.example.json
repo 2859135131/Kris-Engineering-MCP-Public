@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "confirmed": false,
+  "example_only": true,
+  "source_note": "仅为安装者填写格式示例；请以项目资料替换，确认后将example_only改false、confirmed改true。不要存放账号或密钥。",
+  "defaults": {
+    "material_description": "待填写正式材料牌号及性能来源",
+    "material_id": 1,
+    "code_id": 3,
+    "elastic_modulus_mpa": 200000,
+    "poisson_ratio": 0.3,
+    "pipe_density_kg_m3": 7850,
+    "fluid_density_kg_m3": 1000,
+    "temperature_c": 20,
+    "ambient_c": 20,
+    "pressure_mpa": 1,
+    "allowable_mpa": 138,
+    "yield_mpa": 240,
+    "insulation_mm": 0,
+    "insulation_density_kg_m3": 0,
+    "corrosion_mm": 0,
+    "mill_tolerance_percent": 12.5,
+    "thermal_expansion_per_c": 1.2e-05
+  },
+  "pipe_overrides": {
+    "/MCP-EX8-100-B-1": {
+      "pressure_mpa": 1,
+      "temperature_c": 50
+    }
+  },
+  "attribute_map": {
+    "pressure_mpa": "attributes.pressure",
+    "temperature_c": "attributes.temperature"
+  },
+  "sections": {},
+  "restraints": [],
+  "boundary_policy": "trial_anchor_interfaces",
+  "component_weights": {},
+  "analysis": {}
+}

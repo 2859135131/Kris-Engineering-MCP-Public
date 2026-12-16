@@ -1,0 +1,11 @@
+.local/
+/MCP/Abaqus-MCP/uv.lock
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.mcp.json
+.codex/
+.vscode/
+*.log

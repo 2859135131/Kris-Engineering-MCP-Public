@@ -1,0 +1,2555 @@
+[
+  {
+    "name": "e3d_capabilities",
+    "title": null,
+    "description": "返回本机 E3D 安装路径及当前原型支持的建模范围。",
+    "inputSchema": {
+      "properties": {},
+      "title": "e3d_capabilitiesArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "e3d_capabilitiesDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": null,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_read_pipe",
+    "title": null,
+    "description": "启动新的 E3D MODEL 会话，读取已保存管线的数据库引用和几何数据。",
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "e3d_read_pipeArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "e3d_read_pipeDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": null,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_create_straight_pipe",
+    "title": null,
+    "description": "在 APS 的 /MCP-SANDBOX 中创建原生 PIPE、BRANCH 及目录管材。\n\n名称必须唯一且以 MCP- 开头，例如 MCP-DEMO-001；起终点只能有一个坐标轴不同。\ndry_run=true 时在临时 E3D 会话中完成建模与查询，随后丢弃修改。\n否则保存模型并在新会话中读回校验；不覆盖已有对象。\ndn 可传 1–600 的整数；只有 /A3B 目录实际存在且通径匹配时才会成功，不会将 DN 当作实际外径。\n",
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "start_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Start Mm",
+          "type": "array"
+        },
+        "end_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "End Mm",
+          "type": "array"
+        },
+        "dn": {
+          "maximum": 600,
+          "minimum": 1,
+          "title": "Dn",
+          "type": "integer"
+        },
+        "dry_run": {
+          "default": false,
+          "title": "Dry Run",
+          "type": "boolean"
+        },
+        "min_straight_mm": {
+          "anyOf": [
+            {
+              "description": "项目额外要求的最小直管段长度（mm）。用 E3D 实际端口间管长检查，配对端面不算直管。",
+              "maximum": 1000000,
+              "minimum": 0.01,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Straight Mm"
+        }
+      },
+      "required": [
+        "name",
+        "start_mm",
+        "end_mm",
+        "dn"
+      ],
+      "title": "e3d_create_straight_pipeArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "e3d_create_straight_pipeDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_list_catalogue",
+    "title": null,
+    "description": "查询 /A3B 中真实存在的管件类型，再分页读取 ELBO、VALV、TEE 等规格项；不修改模型。",
+    "inputSchema": {
+      "properties": {
+        "element_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Element Type"
+        },
+        "offset": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Offset",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 30,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "title": "e3d_list_catalogueArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "e3d_list_catalogueDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": null,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_catalogue_item_details",
+    "title": null,
+    "description": "查询一个 /A3B 规格项的目录说明、引用及真实 P-point 通径、连接码、位置、方向和壁厚。\n\n先用 e3d_list_catalogue 筛选。端口值用于选型，装配时的连接由 E3D 原生 CHECK 判断。\n",
+    "inputSchema": {
+      "properties": {
+        "catalogue_item": {
+          "title": "Catalogue Item",
+          "type": "string"
+        }
+      },
+      "required": [
+        "catalogue_item"
+      ],
+      "title": "e3d_catalogue_item_detailsArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "e3d_catalogue_item_detailsDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": null,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_list_models",
+    "title": null,
+    "description": "列出 APS MCP 测试区中已保存的管线。",
+    "inputSchema": {
+      "properties": {},
+      "title": "e3d_list_modelsArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "e3d_list_modelsDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": null,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_check_model",
+    "title": null,
+    "description": "执行 E3D 原生数据一致性检查，返回检查消息和模型数据；不包含碰撞检查或应力计算。",
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "e3d_check_modelArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "e3d_check_modelDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": null,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_create_elbow_route",
+    "title": null,
+    "description": "按 3–12 个中心线路径点创建连通管路，在拐点插入目录中的 90° 弯头。",
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "points_mm": {
+          "items": {
+            "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+            "items": {
+              "maximum": 1000000,
+              "minimum": -1000000,
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "maxItems": 12,
+          "minItems": 3,
+          "title": "Points Mm",
+          "type": "array"
+        },
+        "dn": {
+          "enum": [
+            50,
+            100
+          ],
+          "title": "Dn",
+          "type": "integer"
+        },
+        "dry_run": {
+          "default": false,
+          "title": "Dry Run",
+          "type": "boolean"
+        },
+        "min_straight_mm": {
+          "anyOf": [
+            {
+              "description": "项目额外要求的最小直管段长度（mm）。用 E3D 实际端口间管长检查，配对端面不算直管。",
+              "maximum": 1000000,
+              "minimum": 0.01,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Straight Mm"
+        }
+      },
+      "required": [
+        "name",
+        "points_mm",
+        "dn"
+      ],
+      "title": "e3d_create_elbow_routeArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "e3d_create_elbow_routeDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": null,
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_create_bend_route",
+    "title": null,
+    "description": "使用 /A3B/MBEND 多节斜接弯管目录创建 BEND，采用 90° 转角和指定半径。核对制造形式。",
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "points_mm": {
+          "items": {
+            "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+            "items": {
+              "maximum": 1000000,
+              "minimum": -1000000,
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "maxItems": 12,
+          "minItems": 3,
+          "title": "Points Mm",
+          "type": "array"
+        },
+        "dn": {
+          "enum": [
+            50,
+            100
+          ],
+          "title": "Dn",
+          "type": "integer"
+        },
+        "radius_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Radius Mm",
+          "type": "number"
+        },
+        "dry_run": {
+          "default": false,
+          "title": "Dry Run",
+          "type": "boolean"
+        },
+        "min_straight_mm": {
+          "anyOf": [
+            {
+              "description": "项目额外要求的最小直管段长度（mm）。用 E3D 实际端口间管长检查，配对端面不算直管。",
+              "maximum": 1000000,
+              "minimum": 0.01,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Straight Mm"
+        }
+      },
+      "required": [
+        "name",
+        "points_mm",
+        "dn",
+        "radius_mm"
+      ],
+      "title": "e3d_create_bend_routeArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "e3d_create_bend_routeDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": null,
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_create_tee",
+    "title": null,
+    "description": "创建等径三通、主管分支及实际连接到三通端口的垂直出口支路。",
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "start_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Start Mm",
+          "type": "array"
+        },
+        "center_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Center Mm",
+          "type": "array"
+        },
+        "end_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "End Mm",
+          "type": "array"
+        },
+        "outlet_end_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Outlet End Mm",
+          "type": "array"
+        },
+        "dn": {
+          "enum": [
+            50,
+            100
+          ],
+          "title": "Dn",
+          "type": "integer"
+        },
+        "dry_run": {
+          "default": false,
+          "title": "Dry Run",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "start_mm",
+        "center_mm",
+        "end_mm",
+        "outlet_end_mm",
+        "dn"
+      ],
+      "title": "e3d_create_teeArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "e3d_create_teeDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": null,
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_create_olet",
+    "title": null,
+    "description": "创建 DN100 主管和原生 OLET 支管座，并连接 DN50 垂直支路。",
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "start_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Start Mm",
+          "type": "array"
+        },
+        "center_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Center Mm",
+          "type": "array"
+        },
+        "end_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "End Mm",
+          "type": "array"
+        },
+        "outlet_end_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Outlet End Mm",
+          "type": "array"
+        },
+        "dry_run": {
+          "default": false,
+          "title": "Dry Run",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "start_mm",
+        "center_mm",
+        "end_mm",
+        "outlet_end_mm"
+      ],
+      "title": "e3d_create_oletArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "e3d_create_oletDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": null,
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_create_cross",
+    "title": null,
+    "description": "创建 DN100 原生四通，将两个反向垂直支路连接到 P3、P4 端口。",
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "start_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Start Mm",
+          "type": "array"
+        },
+        "center_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Center Mm",
+          "type": "array"
+        },
+        "end_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "End Mm",
+          "type": "array"
+        },
+        "outlet1_end_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Outlet1 End Mm",
+          "type": "array"
+        },
+        "outlet2_end_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Outlet2 End Mm",
+          "type": "array"
+        },
+        "dry_run": {
+          "default": false,
+          "title": "Dry Run",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "start_mm",
+        "center_mm",
+        "end_mm",
+        "outlet1_end_mm",
+        "outlet2_end_mm"
+      ],
+      "title": "e3d_create_crossArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "e3d_create_crossDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": null,
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_create_reducer",
+    "title": null,
+    "description": "创建同心异径管，支持 100/80、150/100 两组管径双向变径；出口管径随异径管改变。",
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "start_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Start Mm",
+          "type": "array"
+        },
+        "fitting_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Fitting Mm",
+          "type": "array"
+        },
+        "end_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "End Mm",
+          "type": "array"
+        },
+        "start_dn": {
+          "title": "Start Dn",
+          "type": "integer"
+        },
+        "end_dn": {
+          "title": "End Dn",
+          "type": "integer"
+        },
+        "dry_run": {
+          "default": false,
+          "title": "Dry Run",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "start_mm",
+        "fitting_mm",
+        "end_mm",
+        "start_dn",
+        "end_dn"
+      ],
+      "title": "e3d_create_reducerArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "e3d_create_reducerDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": null,
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_create_flanged_joint",
+    "title": "法兰垫片连接组件",
+    "description": "在新建原生直管中放置法兰垫片连接组件，支持 DN [50, 100]。管件位置必须在起终点之间。法兰连接设备包含匹配的法兰和垫片。保存前通过 E3D 数据一致性检查；dry_run 时丢弃修改。",
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "start_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Start Mm",
+          "type": "array"
+        },
+        "fitting_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Fitting Mm",
+          "type": "array"
+        },
+        "end_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "End Mm",
+          "type": "array"
+        },
+        "dn": {
+          "enum": [
+            50,
+            100
+          ],
+          "title": "Dn",
+          "type": "integer"
+        },
+        "dry_run": {
+          "default": false,
+          "title": "Dry Run",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "start_mm",
+        "fitting_mm",
+        "end_mm",
+        "dn"
+      ],
+      "title": "createArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "createDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_create_valve",
+    "title": "阀门组件",
+    "description": "在新建原生直管中放置阀门组件，支持 DN [50, 100]。管件位置必须在起终点之间。法兰连接设备包含匹配的法兰和垫片。保存前通过 E3D 数据一致性检查；dry_run 时丢弃修改。",
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "start_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Start Mm",
+          "type": "array"
+        },
+        "fitting_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Fitting Mm",
+          "type": "array"
+        },
+        "end_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "End Mm",
+          "type": "array"
+        },
+        "dn": {
+          "enum": [
+            50,
+            100
+          ],
+          "title": "Dn",
+          "type": "integer"
+        },
+        "dry_run": {
+          "default": false,
+          "title": "Dry Run",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "start_mm",
+        "fitting_mm",
+        "end_mm",
+        "dn"
+      ],
+      "title": "createArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "createDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_create_filter",
+    "title": "过滤器组件",
+    "description": "在新建原生直管中放置过滤器组件，支持 DN [50, 100]。管件位置必须在起终点之间。法兰连接设备包含匹配的法兰和垫片。保存前通过 E3D 数据一致性检查；dry_run 时丢弃修改。",
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "start_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Start Mm",
+          "type": "array"
+        },
+        "fitting_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Fitting Mm",
+          "type": "array"
+        },
+        "end_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "End Mm",
+          "type": "array"
+        },
+        "dn": {
+          "enum": [
+            50,
+            100
+          ],
+          "title": "Dn",
+          "type": "integer"
+        },
+        "dry_run": {
+          "default": false,
+          "title": "Dry Run",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "start_mm",
+        "fitting_mm",
+        "end_mm",
+        "dn"
+      ],
+      "title": "createArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "createDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_create_instrument",
+    "title": "仪表组件",
+    "description": "在新建原生直管中放置仪表组件，支持 DN [50, 100]。管件位置必须在起终点之间。法兰连接设备包含匹配的法兰和垫片。保存前通过 E3D 数据一致性检查；dry_run 时丢弃修改。",
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "start_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Start Mm",
+          "type": "array"
+        },
+        "fitting_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Fitting Mm",
+          "type": "array"
+        },
+        "end_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "End Mm",
+          "type": "array"
+        },
+        "dn": {
+          "enum": [
+            50,
+            100
+          ],
+          "title": "Dn",
+          "type": "integer"
+        },
+        "dry_run": {
+          "default": false,
+          "title": "Dry Run",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "start_mm",
+        "fitting_mm",
+        "end_mm",
+        "dn"
+      ],
+      "title": "createArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "createDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_create_piping_component",
+    "title": "管道特殊组件",
+    "description": "在新建原生直管中放置管道特殊组件，支持 DN [50, 100]。管件位置必须在起终点之间。法兰连接设备包含匹配的法兰和垫片。保存前通过 E3D 数据一致性检查；dry_run 时丢弃修改。",
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "start_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Start Mm",
+          "type": "array"
+        },
+        "fitting_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Fitting Mm",
+          "type": "array"
+        },
+        "end_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "End Mm",
+          "type": "array"
+        },
+        "dn": {
+          "enum": [
+            50,
+            100
+          ],
+          "title": "Dn",
+          "type": "integer"
+        },
+        "dry_run": {
+          "default": false,
+          "title": "Dry Run",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "start_mm",
+        "fitting_mm",
+        "end_mm",
+        "dn"
+      ],
+      "title": "createArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "createDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_create_weld",
+    "title": "焊缝",
+    "description": "在新建原生直管中放置焊缝，支持 DN [50, 100]。管件位置必须在起终点之间。法兰连接设备包含匹配的法兰和垫片。保存前通过 E3D 数据一致性检查；dry_run 时丢弃修改。",
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "start_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Start Mm",
+          "type": "array"
+        },
+        "fitting_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Fitting Mm",
+          "type": "array"
+        },
+        "end_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "End Mm",
+          "type": "array"
+        },
+        "dn": {
+          "enum": [
+            50,
+            100
+          ],
+          "title": "Dn",
+          "type": "integer"
+        },
+        "dry_run": {
+          "default": false,
+          "title": "Dry Run",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "start_mm",
+        "fitting_mm",
+        "end_mm",
+        "dn"
+      ],
+      "title": "createArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "createDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_create_coupling",
+    "title": "管接头",
+    "description": "在新建原生直管中放置管接头，支持 DN [50]。管件位置必须在起终点之间。法兰连接设备包含匹配的法兰和垫片。保存前通过 E3D 数据一致性检查；dry_run 时丢弃修改。",
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "start_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Start Mm",
+          "type": "array"
+        },
+        "fitting_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Fitting Mm",
+          "type": "array"
+        },
+        "end_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "End Mm",
+          "type": "array"
+        },
+        "dn": {
+          "enum": [
+            50,
+            100
+          ],
+          "title": "Dn",
+          "type": "integer"
+        },
+        "dry_run": {
+          "default": false,
+          "title": "Dry Run",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "start_mm",
+        "fitting_mm",
+        "end_mm",
+        "dn"
+      ],
+      "title": "createArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "createDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_create_fixed_tube",
+    "title": "固定长度短管",
+    "description": "在新建原生直管中放置固定长度短管，支持 DN [50]。管件位置必须在起终点之间。法兰连接设备包含匹配的法兰和垫片。保存前通过 E3D 数据一致性检查；dry_run 时丢弃修改。",
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "start_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Start Mm",
+          "type": "array"
+        },
+        "fitting_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Fitting Mm",
+          "type": "array"
+        },
+        "end_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "End Mm",
+          "type": "array"
+        },
+        "dn": {
+          "enum": [
+            50,
+            100
+          ],
+          "title": "Dn",
+          "type": "integer"
+        },
+        "dry_run": {
+          "default": false,
+          "title": "Dry Run",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "start_mm",
+        "fitting_mm",
+        "end_mm",
+        "dn"
+      ],
+      "title": "createArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "createDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_create_support_attachment",
+    "title": "支架附着点（非完整支架）",
+    "description": "在新建原生直管中放置支架附着点（非完整支架），支持 DN [50, 100]。管件位置必须在起终点之间。法兰连接设备包含匹配的法兰和垫片。保存前通过 E3D 数据一致性检查；dry_run 时丢弃修改。",
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "start_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Start Mm",
+          "type": "array"
+        },
+        "fitting_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Fitting Mm",
+          "type": "array"
+        },
+        "end_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "End Mm",
+          "type": "array"
+        },
+        "dn": {
+          "enum": [
+            50,
+            100
+          ],
+          "title": "Dn",
+          "type": "integer"
+        },
+        "dry_run": {
+          "default": false,
+          "title": "Dry Run",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "start_mm",
+        "fitting_mm",
+        "end_mm",
+        "dn"
+      ],
+      "title": "createArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "createDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_create_cap",
+    "title": "管帽",
+    "description": "在管线末端创建管帽，支持 DN [50, 100]。fitting_face_mm 是管件定位基准，不一定是末端最外侧的位置。自动封闭管端并设置原生尾端连接；dry_run 时丢弃修改。",
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "start_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Start Mm",
+          "type": "array"
+        },
+        "fitting_face_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Fitting Face Mm",
+          "type": "array"
+        },
+        "dn": {
+          "title": "Dn",
+          "type": "integer"
+        },
+        "dry_run": {
+          "default": false,
+          "title": "Dry Run",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "start_mm",
+        "fitting_face_mm",
+        "dn"
+      ],
+      "title": "createArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "createDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": null,
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_create_blind_flange",
+    "title": "盲法兰组件",
+    "description": "在管线末端创建盲法兰组件，支持 DN [50, 100]。fitting_face_mm 是管件定位基准，不一定是末端最外侧的位置。自动封闭管端并设置原生尾端连接；dry_run 时丢弃修改。",
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "start_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Start Mm",
+          "type": "array"
+        },
+        "fitting_face_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Fitting Face Mm",
+          "type": "array"
+        },
+        "dn": {
+          "title": "Dn",
+          "type": "integer"
+        },
+        "dry_run": {
+          "default": false,
+          "title": "Dry Run",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "start_mm",
+        "fitting_face_mm",
+        "dn"
+      ],
+      "title": "createArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "createDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": null,
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_create_closure",
+    "title": "螺纹堵头及过渡接头",
+    "description": "在管线末端创建螺纹堵头及过渡接头，支持 DN [15, 20]。fitting_face_mm 是管件定位基准，不一定是末端最外侧的位置。自动封闭管端并设置原生尾端连接；dry_run 时丢弃修改。",
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "start_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Start Mm",
+          "type": "array"
+        },
+        "fitting_face_mm": {
+          "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+          "items": {
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Fitting Face Mm",
+          "type": "array"
+        },
+        "dn": {
+          "title": "Dn",
+          "type": "integer"
+        },
+        "dry_run": {
+          "default": false,
+          "title": "Dry Run",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "start_mm",
+        "fitting_face_mm",
+        "dn"
+      ],
+      "title": "createArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "createDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": null,
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_create_catalogue_assembly",
+    "title": null,
+    "description": "提供 19 类显式管件的底层目录建模入口，TUBE 管材由系统隐式生成。\n\n先用 e3d_list_catalogue 和 e3d_catalogue_item_details 核对类型、P-point、管径和连接形式。\nposition_mm 为空时连接前一个组件，否则按给定坐标设置管件原点。\n此工具中的分支相互独立；需要连通分支时使用 tee、olet 或 cross 专用工具。\n这是高级接口，尚未逐项认证所有规格和尺寸；原生检查失败会终止整次写入。\n已有专用工具时优先使用经过验证的专用工具。\n",
+    "inputSchema": {
+      "$defs": {
+        "CatalogueBranch": {
+          "additionalProperties": false,
+          "properties": {
+            "start_mm": {
+              "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+              "items": {
+                "maximum": 1000000,
+                "minimum": -1000000,
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "title": "Start Mm",
+              "type": "array"
+            },
+            "end_mm": {
+              "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+              "items": {
+                "maximum": 1000000,
+                "minimum": -1000000,
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "title": "End Mm",
+              "type": "array"
+            },
+            "head_direction": {
+              "enum": [
+                "E",
+                "W",
+                "N",
+                "S",
+                "U",
+                "D"
+              ],
+              "title": "Head Direction",
+              "type": "string"
+            },
+            "tail_direction": {
+              "enum": [
+                "E",
+                "W",
+                "N",
+                "S",
+                "U",
+                "D"
+              ],
+              "title": "Tail Direction",
+              "type": "string"
+            },
+            "head_dn": {
+              "maximum": 600,
+              "minimum": 15,
+              "title": "Head Dn",
+              "type": "integer"
+            },
+            "tail_dn": {
+              "maximum": 600,
+              "minimum": 15,
+              "title": "Tail Dn",
+              "type": "integer"
+            },
+            "components": {
+              "items": {
+                "$ref": "#/$defs/CatalogueComponent"
+              },
+              "maxItems": 30,
+              "title": "Components",
+              "type": "array"
+            },
+            "close_tail_to_last_component": {
+              "default": false,
+              "title": "Close Tail To Last Component",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "start_mm",
+            "end_mm",
+            "head_direction",
+            "tail_direction",
+            "head_dn",
+            "tail_dn",
+            "components"
+          ],
+          "title": "CatalogueBranch",
+          "type": "object"
+        },
+        "CatalogueComponent": {
+          "additionalProperties": false,
+          "properties": {
+            "element_type": {
+              "enum": [
+                "ELBO",
+                "BEND",
+                "TEE",
+                "CROS",
+                "OLET",
+                "VALV",
+                "REDU",
+                "FLAN",
+                "GASK",
+                "WELD",
+                "CAP",
+                "FBLI",
+                "CLOS",
+                "FILT",
+                "INST",
+                "COUP",
+                "FTUB",
+                "PCOM",
+                "ATTA"
+              ],
+              "title": "Element Type",
+              "type": "string"
+            },
+            "catalogue_item": {
+              "pattern": "^/A3B/[A-Za-z0-9_.:/-]+$",
+              "title": "Catalogue Item",
+              "type": "string"
+            },
+            "position_mm": {
+              "anyOf": [
+                {
+                  "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+                  "items": {
+                    "maximum": 1000000,
+                    "minimum": -1000000,
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Position Mm"
+            },
+            "flip": {
+              "default": false,
+              "title": "Flip",
+              "type": "boolean"
+            },
+            "off_axis_direction": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "E",
+                    "W",
+                    "N",
+                    "S",
+                    "U",
+                    "D"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Off Axis Direction"
+            },
+            "radius_mm": {
+              "anyOf": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Radius Mm"
+            }
+          },
+          "required": [
+            "element_type",
+            "catalogue_item"
+          ],
+          "title": "CatalogueComponent",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "branches": {
+          "items": {
+            "$ref": "#/$defs/CatalogueBranch"
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "title": "Branches",
+          "type": "array"
+        },
+        "dry_run": {
+          "default": false,
+          "title": "Dry Run",
+          "type": "boolean"
+        },
+        "min_straight_mm": {
+          "anyOf": [
+            {
+              "description": "项目额外要求的最小直管段长度（mm）。用 E3D 实际端口间管长检查，配对端面不算直管。",
+              "maximum": 1000000,
+              "minimum": 0.01,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Straight Mm"
+        }
+      },
+      "required": [
+        "name",
+        "branches"
+      ],
+      "title": "e3d_create_catalogue_assemblyArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "e3d_create_catalogue_assemblyDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": null,
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_create_pipe_assembly",
+    "title": null,
+    "description": "组合直管段、目录弯头和管内设备，创建同一条连通分支。\n\n每个管件通过从 0 开始的 leg_index 指定所在管段，并使用绝对 ENU 坐标定位。\n只有通过 E3D 原生数据一致性检查才会保存。\n",
+    "inputSchema": {
+      "$defs": {
+        "InlineFitting": {
+          "additionalProperties": false,
+          "properties": {
+            "leg_index": {
+              "minimum": 0,
+              "title": "Leg Index",
+              "type": "integer"
+            },
+            "kind": {
+              "enum": [
+                "flanged_joint",
+                "valve",
+                "filter",
+                "instrument",
+                "piping_component",
+                "weld",
+                "coupling",
+                "fixed_tube",
+                "support_attachment"
+              ],
+              "title": "Kind",
+              "type": "string"
+            },
+            "position_mm": {
+              "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+              "items": {
+                "maximum": 1000000,
+                "minimum": -1000000,
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "title": "Position Mm",
+              "type": "array"
+            }
+          },
+          "required": [
+            "leg_index",
+            "kind",
+            "position_mm"
+          ],
+          "title": "InlineFitting",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "points_mm": {
+          "items": {
+            "description": "按 [东, 北, 上] 排列的绝对坐标，单位为毫米；向西、南、下使用负值。",
+            "items": {
+              "maximum": 1000000,
+              "minimum": -1000000,
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "maxItems": 12,
+          "minItems": 2,
+          "title": "Points Mm",
+          "type": "array"
+        },
+        "fittings": {
+          "items": {
+            "$ref": "#/$defs/InlineFitting"
+          },
+          "maxItems": 30,
+          "title": "Fittings",
+          "type": "array"
+        },
+        "dn": {
+          "enum": [
+            50,
+            100
+          ],
+          "title": "Dn",
+          "type": "integer"
+        },
+        "dry_run": {
+          "default": false,
+          "title": "Dry Run",
+          "type": "boolean"
+        },
+        "min_straight_mm": {
+          "anyOf": [
+            {
+              "description": "项目额外要求的最小直管段长度（mm）。用 E3D 实际端口间管长检查，配对端面不算直管。",
+              "maximum": 1000000,
+              "minimum": 0.01,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Straight Mm"
+        }
+      },
+      "required": [
+        "name",
+        "points_mm",
+        "fittings",
+        "dn"
+      ],
+      "title": "e3d_create_pipe_assemblyArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "e3d_create_pipe_assemblyDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": null,
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_export_caesar_txt",
+    "title": null,
+    "description": "将已保存管线导出为 CAESAR II Data Matrix 的 ASCII .txt，以及补充参数清单和中文导入说明。\n\n每种公称通径都必须显式提供实际外径和壁厚，不能将 DN 当作实际外径。\n映射为 X=东、Y=上、Z=负北；保留分支连接、90° 弯头半径及刚性段标志。\n此格式仅建立应力分析几何基础，不传递完整工况、材料、支吊架、重量或 SIF。\n此工具只负责导出；原生导入及检查证据由独立CAESAR MCP任务保存，返回结果仍标记分析输入不完整。\n文件写入项目的 exports/ 子目录，不修改 E3D 项目数据库。\n",
+    "inputSchema": {
+      "$defs": {
+        "PipeSection": {
+          "additionalProperties": false,
+          "description": "调用方确认的实际外径与壁厚；公称通径仅用于匹配源模型。",
+          "properties": {
+            "nominal_bore_mm": {
+              "exclusiveMinimum": 0,
+              "title": "Nominal Bore Mm",
+              "type": "number"
+            },
+            "outside_diameter_mm": {
+              "exclusiveMinimum": 0,
+              "title": "Outside Diameter Mm",
+              "type": "number"
+            },
+            "wall_thickness_mm": {
+              "exclusiveMinimum": 0,
+              "title": "Wall Thickness Mm",
+              "type": "number"
+            }
+          },
+          "required": [
+            "nominal_bore_mm",
+            "outside_diameter_mm",
+            "wall_thickness_mm"
+          ],
+          "title": "PipeSection",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/$defs/PipeSection"
+          },
+          "maxItems": 30,
+          "minItems": 1,
+          "title": "Sections",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "sections"
+      ],
+      "title": "e3d_export_caesar_txtArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "e3d_export_caesar_txtDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_build_tutorial_exercise8",
+    "title": null,
+    "description": "根据本机 APS 参考模型复建教程第183–198页练习8的整组管线。\n\n固定复建8条主线及100-B-1的两条泵口依赖管到 MCP 测试区；使用原生 COPY，\n不是仅凭图片从零推测尺寸。APS 参考模型与 PDF 存在已知差异，返回检查消息。\n组内连接重新映射；指向原设备和组外管线的连接不会占用原对象。\n这是参考复建工具，不声称所有数据一致性检查通过；dry_run 默认不保存。\n",
+    "inputSchema": {
+      "properties": {
+        "dry_run": {
+          "default": true,
+          "title": "Dry Run",
+          "type": "boolean"
+        }
+      },
+      "title": "e3d_build_tutorial_exercise8Arguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "e3d_build_tutorial_exercise8DictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_read_tutorial_exercise8",
+    "title": null,
+    "description": "从新会话读回练习8参考副本的分支端点、方向、通径、管件坐标、目录引用及检查消息。",
+    "inputSchema": {
+      "properties": {},
+      "title": "e3d_read_tutorial_exercise8Arguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "e3d_read_tutorial_exercise8DictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": null,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_repair_tutorial_exercise8",
+    "title": null,
+    "description": "按已核对的固定配方修复本机练习8参考模型；默认预演，false才保存。\n\n删除教程图外的取压/排凝及备用三通，替换两只不兼容的异径短节，建立13只独立外部接口代理。\n两条泵口排凝支管尾端改为开放边界。代理不是原设备或应力约束。\n只允许修改指定 MCP-EX8 对象；原样例及共享目录不变。全部原生 CHECK 通过才保存。\n返回修复前后模型、删除清单、源模型指纹和日志；已修复模型拒绝重复覆盖。\n此工具解决一致性诊断，不代表PDF逐尺寸匹配或应力计算完成。\n",
+    "inputSchema": {
+      "properties": {
+        "dry_run": {
+          "default": true,
+          "title": "Dry Run",
+          "type": "boolean"
+        }
+      },
+      "title": "e3d_repair_tutorial_exercise8Arguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "e3d_repair_tutorial_exercise8DictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_generate_model_report",
+    "title": null,
+    "description": "为已保存的 MCP 管线补生成工程检查图和检验报告。历史调用参数以原报告为准。",
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "e3d_generate_model_reportArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "e3d_generate_model_reportDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_export_caesar_bundle",
+    "title": null,
+    "description": "导出完整应力交换JSON：几何、全部管件及端口、分支温压、连接参照和来源；read_live=false可用历史报告。",
+    "inputSchema": {
+      "properties": {
+        "names": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Names"
+        },
+        "report_dir": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Report Dir"
+        },
+        "read_live": {
+          "default": true,
+          "title": "Read Live",
+          "type": "boolean"
+        }
+      },
+      "title": "e3d_export_caesar_bundleArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "e3d_export_caesar_bundleDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_export_exercise8_native",
+    "title": null,
+    "description": "调用E3D原生ISODRAFT为练习8生成PDF轴测图和ASCII IDF文本；MCP不重绘PDF或改写IDF。\n\n默认处理整组10条管线，按管线分类，保留原生图号、材料表及警告。\n不请求SAVEWORK，关闭MARK及REPEATABILITY；文件完整不等于工程审核通过。\n",
+    "inputSchema": {
+      "properties": {
+        "output_dir": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Dir"
+        },
+        "names": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Names"
+        }
+      },
+      "title": "e3d_export_exercise8_nativeArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "e3d_export_exercise8_nativeDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_enrich_stress_bundle_from_idf",
+    "title": null,
+    "description": "只读已有原生IDF，按管号和数据库ref补充SKEY/描述与显示分类，生成内容寻址派生交换包。\n\n不启动E3D，不改原始bundle、IDF或PDF；不推测重量。重复ref、跨管错配或缺匹配直接拒绝。\nINST中的CVFL可识别为控制阀，OP为孔板；原始元件type始终保留。\n",
+    "inputSchema": {
+      "properties": {
+        "bundle_path": {
+          "title": "Bundle Path",
+          "type": "string"
+        },
+        "idf_dir": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Idf Dir"
+        },
+        "output_dir": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Dir"
+        }
+      },
+      "required": [
+        "bundle_path"
+      ],
+      "title": "e3d_enrich_stress_bundle_from_idfArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "e3d_enrich_stress_bundle_from_idfDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "e3d_component_takeoff",
+    "title": null,
+    "description": "离线统计 exports 下完整交换包的显式元件，按类型、等级、目录项与端口通径分组。可传完整管号；不计隐式直管或推算重量。",
+    "inputSchema": {
+      "properties": {
+        "bundle_path": {
+          "title": "Bundle Path",
+          "type": "string"
+        },
+        "pipe": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pipe"
+        },
+        "offset": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Offset",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 50,
+          "maximum": 200,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "bundle_path"
+      ],
+      "title": "e3d_component_takeoffArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "title": "e3d_component_takeoffDictOutput",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": null,
+      "idempotentHint": null,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  }
+]

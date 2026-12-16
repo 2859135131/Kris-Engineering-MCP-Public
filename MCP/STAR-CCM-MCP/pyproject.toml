@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "starccm-mcp"
+version = "0.1.0"
+description = "Local STAR-CCM+ MCP tools for report inspection, binding repair and scientific section scenes"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["mcp>=1.27,<2"]
+
+[project.optional-dependencies]
+sections = ["h5py>=3.10", "numpy>=1.26,<2.4", "Pillow>=10", "matplotlib>=3.8", "numba>=0.61"]
+
+[project.scripts]
+starccm-mcp = "starccm_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/starccm_mcp"]

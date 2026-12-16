@@ -1,0 +1,17 @@
+[project]
+name = "solidwork-mcp"
+version = "0.3.0"
+description = "Local SOLIDWORKS automation and STEP geometry tools over MCP stdio"
+requires-python = ">=3.13"
+dependencies = [
+    "mcp==2.3.0",
+    "pywin32==312",
+    "cadquery-ocp-novtk==8.0.1.1.0",
+]
+
+[tool.ruff.lint]
+extend-select = ["I"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["native_build", "step_clearance", "step_tools", "sw_bridge"]
+known-third-party = ["mcp", "OCP"]

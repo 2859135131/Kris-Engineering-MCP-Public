@@ -1,0 +1,56 @@
+flowchart TB
+    user[工程师：任务、坐标、管径]
+    model[DeepSeek 推理服务：待接入]
+    agent[Agent 宿主与 MCP 客户端：待接入]
+    client[已实现的 MCP 验收客户端]
+    server[server.py：35 个工具、参数校验、串行调用]
+    builder[piping.py：管件模板、目录匹配、分支连接]
+    bridge[e3d.py：会话与进程管理、PML 宏、日志]
+    monitor[E3D mon.exe：TTY 批处理入口]
+    engine[E3D MODEL：执行原生建模及 CHECK]
+    catalogue[APS /A3B：规格与管件目录]
+    database[APS /ALL：MCP-SANDBOX 模型区]
+    result[返回：数据库引用、几何数据、检查消息]
+
+    user -.-> agent
+    agent -.-> model
+    model -.-> agent
+    agent -. MCP stdio .-> server
+    client -- MCP stdio --> server
+    server --> builder
+    server --> guide[建模指南 MCP 资源：选型、定位、布管和校验]
+    server --> tutorial[tutorial_exercise8.py：样例复制、边界修复、原生检查]
+    tutorial --> bridge
+    builder --> bridge
+    server -- 基础直管 --> bridge
+    bridge --> monitor
+    monitor --> engine
+    catalogue --> engine
+    engine --> database
+    database -- 新会话读回 --> engine
+    engine -- 日志与查询输出 --> bridge
+    bridge --> result
+    result --> server
+    server --> reports[model_report.py：独立回读、工程图、检验报告]
+    reports --> bridge
+    reports --> archive[report/：按模型和版本归档]
+    server --> iso[native_isodraft.py：原生ISODRAFT出图与文件验证]
+    iso --> bridge
+    monitor --> isodraft[E3D ISODRAFT：BASIC.MET-PDF 与 DETAIL]
+    database --> isodraft
+    isodraft --> isofiles[原生PDF / ASCII IDF TXT / 消息文件]
+    isofiles --> isodir[exports/exercise8/native/current：每管目录与来源清单]
+    server --> identity[idf_identity.py：管号与ref严格关联、SKEY显示语义]
+    isofiles --> identity
+    identity --> enriched[内容寻址派生交换包：保留原type与重量缺项]
+    enriched --> cmcp
+    iso --> nav[MCP生成中文导航：链接原生文件]
+    nav --> isodir
+    server --> exporter[caesar_export.py：TXT 几何交换]
+    exporter --> txt[Data Matrix TXT、参数清单与导入说明]
+    txt --> cmcp[独立CAESAR MCP]
+    server --> bundle[stress_bundle.py：完整JSON / 结构化TXT]
+    bundle --> cmcp
+    cmcp --> native[CII与Iecho原生导入：已验证]
+    native --> solver[原生输入检查 / 求解与job报告]
+    cmcp --> conditions[工况来源、默认缺项、工程图报告]

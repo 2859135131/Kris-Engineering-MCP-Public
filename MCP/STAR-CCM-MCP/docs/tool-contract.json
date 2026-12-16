@@ -1,0 +1,156 @@
+{
+  "version": "0.1.0",
+  "operations": {
+    "analyze_monitor_csv": {
+      "parameters": {
+        "csv_path": "UTF-8 CSV up to 32 MiB inside STARCCM_ALLOWED_ROOTS, comma or semicolon delimiter",
+        "axis": "strictly increasing numeric column, default first",
+        "monitors": "1–16 distinct numeric columns, default all except axis",
+        "window": "last 2–10000 samples, default 50",
+        "max_abs": "optional nonnegative absolute limit for every selected sample in a full window"
+      },
+      "result": "Direct tail statistics, not a solver convergence verdict. No STAR process or job."
+    },
+    "recorded_sections": {
+      "parameters": {
+        "history_path": "explicit existing .simh inside STARCCM_ALLOWED_ROOTS; no SIM file or STAR executable required",
+        "times_s": "1–16 distinct nonnegative physical seconds; nearest actual saved state selected and reported",
+        "sections": "1–8 distinct exact recorded derived part names",
+        "region": "exact recorded region name, default Starccm"
+      },
+      "result": "T1.png/V1.png etc plus sections.json recording actual saved state/time, raw face extrema, face counts and rendering choices; isolated Python subprocess",
+      "definitions": {
+        "fields": "fixed recorded TemperatureFieldFunction and VelocityMagnitudeFieldFunction",
+        "data": "saved derived sections only; no reconstructed volume or temporal interpolation",
+        "display": "Y longitudinal direction, Z up, X normal, slight 3D section offset; displayed vertex scalars are averages of incident saved face values; independent palette per figure from raw saved face extrema",
+        "requirements": "install starccm-mcp[sections]; local ordinary HDF5 datasets only; no external links/storage or virtual datasets; STAR license and rendering driver are not used"
+      }
+    },
+    "history_inspect": {
+      "parameters": {
+        "history_path": "explicit existing .simh inside STARCCM_ALLOWED_ROOTS"
+      },
+      "result": "history_inventory.json with exact saved state names/indices, recorded fields and existing scalar scenes; native selector times are not treated as actual state metadata; max 5000 states"
+    },
+    "history_scene": {
+      "parameters": {
+        "history_path": "explicit existing .simh inside STARCCM_ALLOWED_ROOTS",
+        "scenes": "1–10 {name: exact existing scene, scalar_displayer: optional exact name, color_range: optional [min,max] in saved display units}; a range requires one selected scalar displayer",
+        "state_names": "exact saved names[]; physical-time selection is provided by recorded_sections",
+        "width": "integer 200–8192, default 1800",
+        "height": "integer 200–8192, default 1200; max 32 MP"
+      },
+      "result": "at most 200 native PNG files, history_inventory.json and history_images.json with actual frame names, fields, units, color ranges and representation; physical time omitted because native selectors are independent",
+      "definitions": {
+        "display": "all saved scene displayers are rebound to the recorded solution representation in memory, so changing only a view state cannot leave a live-solution image unchanged",
+        "preservation": "no solver, mesh generation, SIM save, history clear or history snapshot; source SIM and SIMH size/mtime checked before and after",
+        "style": "saved scene camera, input parts, scalar function, units and legend style are retained; optional color_range overrides only the selected scalar displayer"
+      }
+    },
+    "inspect": {
+      "parameters": {},
+      "result": "Regions, qualified boundaries, parts, reports, mesh operations, units and iteration."
+    },
+    "reports": {
+      "parameters": {
+        "names": "Optional exact report names; [] means all."
+      },
+      "result": "reports.csv + reports.json; freshly evaluated native SI values and original display units/inputs."
+    },
+    "repair_bindings": {
+      "parameters": {
+        "bindings": "[{kind: report|part|mesh_operation, target: exact name, inputs: exact names[]}]",
+        "only_empty": "boolean, default true",
+        "dry_run": "boolean, default true"
+      },
+      "result": "Exact binding plan. dry_run=false changes input parts only and saves fresh job/repaired.sim."
+    },
+    "streamline_scene": {
+      "parameters": {
+        "fluid_regions": "nonempty exact region names[]; region: prefix allowed",
+        "solid_regions": "optional distinct exact region names[] for gray surfaces",
+        "display_bounds_m": "required [xmin,xmax,ymin,ymax,zmin,zmax] SI metres; six scene clip planes",
+        "seed_bounds_m": "optional six SI bounds in the same order; defaults display bounds; positive extents, contained in display box; seed plane must intersect its interior",
+        "seed_points_m": "optional 1–4096 distinct finite laboratory XYZ points in SI metres; ordered IDs are list indices; native PointPart per coordinate overrides plane/box mesh-vertex seeding; points may lie outside display box; all must pass native fluid speed/WallDistance and XYZ checks or the job fails without dropping points",
+        "seed_origin_m": "three SI coordinates; defaults display box center, including when a smaller seed box is set",
+        "seed_normal": "normalized nonzero plane normal; default [0,0,1]",
+        "seed_grid": "two native SourceSeed u/v sampling limits 2–80; default [14,14]; Randomize=false uses available part vertices, not a guaranteed new uniform lattice",
+        "color_range": "nonnegative speed min/max m/s; default [0,300]",
+        "direction": "both (default), forward or backward",
+        "max_propagation_m": "positive SI distance; default three box diagonals",
+        "stream_mode": "lines (default) or tubes; display tube width is not physical streamtube size",
+        "geometry_opacity": "0–1, default .55",
+        "camera_position_m": "three SI coordinates; default oblique view of box",
+        "camera_center_m": "three SI coordinates; defaults box center",
+        "camera_up": "normalized nonzero view up; default [0,1,0]",
+        "parallel_scale_m": "positive vertical half-height in metres; default half box diagonal",
+        "width": "200–8192 pixels; default 2000",
+        "height": "200–8192 pixels; default 1375; max 32 MP",
+        "line_width": ".1–5; default 1.8",
+        "tube_diameter_m": "positive display diameter, default .000045 m; tubes only",
+        "pure_lines": "boolean, default true; additional line-only PNG",
+        "export_trajectory_samples": "boolean, default false; native XyzInternalTable original speed + laboratory XYZ in SI",
+        "export_geometry_context": "boolean, default false; additionally renders geometry_only.png with the same native solid boundaries, camera and scene clip planes, geometry opacity 1, streamline displayer opacity 0 and no legend/axes; original display state is restored; no new integration, solver or SIM save",
+        "streamline_display_clip": "optional {normal: nonzero XYZ normal, origin_m: laboratory origin default camera_center_m, minimum_m: finite lower distance, maximum_m: finite greater upper distance}; clips only displayed line segments using a native ThresholdPart of the original StreamPart; LINES only; geometry and full original integration/probe/table remain unchanged; additional display_streamline_samples.csv proves the threshold input",
+        "wall_heat_transfer": "optional {bulk_section_z_m: 2–129 strictly increasing laboratory z coordinates covering display z, h_range: [min,max] W/m2/K default [0,20000], shear_range: [min,max] Pa default [0,200]}; requires selected solid_regions; fixed real fluid-side interface fields"
+      },
+      "result": "streamlines.png, optional streamlines_only.png/trajectory_samples.csv/geometry_only.png, streamline_metadata.json and protected result.json; explicit points add explicit_seed_probe.csv/explicit_seed_probe_metadata.json, explicit_seed_trajectories.csv/explicit_seed_trajectory_check.json and streamlines_panel.png; display clip adds display_streamline_samples.csv; wall option adds wall_h.png/wall_shear.png, native *_panel.png, bulk_temperature.csv, wall_native_samples.csv, wall_h_samples.csv and wall_heat_transfer_metadata.json",
+      "definitions": {
+        "trajectory": "Native SRK_ADAPTIVE StreamPart integrates unprojected original Velocity in full selected fluid regions, max 4000 steps",
+        "seed_roi": "Plane intersected with seed box using fixed signed Position distance; seed box defaults display box; no arbitrary expressions",
+        "explicit_seeds": "Native PointPart coordinates, input fluid regions only; original speed >0 and WallDistance >1e-6 m; each returned laboratory XYZ matches requested point within 1e-9 m. Fixed SourceSeed 80x80 sampling ceiling and Randomize=false; actual native OnRatio is read back, not presumed equal to one. All requested seeds must appear in actual native StreamPart vertices within 1e-8 m or the job fails. Inactive plane/box fields are retained but marked. Geometry phase/homologous mapping is chosen and validated by the caller, never inferred from a desired trajectory shape.",
+        "display": "Six native clip planes restrict image only; native trajectory samples may extend outside the display box. Optional streamline_display_clip applies a native signed laboratory distance threshold to the displayed line part only; full original trajectories and gray geometry are not filtered by it.",
+        "speed": "mag(Velocity), m/s; no per-case normalization",
+        "wall_h": "Signed -BoundaryConductionHeatFlux/(Temperature_wall-Tb(z)); valid only for abs(Temperature_wall-Tb)>1 K; newly created full-cross-section MassFlowAverageReport uses unsigned mass-flow weights and fixed piecewise linear z interpolation",
+        "wall_statistics": "Native surface integral area means on shared local ThresholdPart; invalid h excluded, negative h and reverse flux retained; face-sample p99 is unweighted and explicitly labelled",
+        "wall_data": "Native XyzInternalTable Data on Vertices=false; raw local wall table contains Tw/q_into_fluid/Tb/deltaT/tau/valid flag/XYZ, valid-h table adds signed h; same camera and six clip planes as streamlines"
+      }
+    },
+    "section_scene": {
+      "parameters": {
+        "regions": "exact region names[]",
+        "origin_m": "three SI coordinates",
+        "normal": "nonzero section normal (normalized)",
+        "flow_direction": "nonzero streamwise direction (normalized)",
+        "camera_up": "unit vector in section plane",
+        "camera_center_m": "three SI coordinates; defaults origin_m",
+        "camera_width_m": "horizontal physical width",
+        "primary_range": "streamwise signed speed min/max m/s",
+        "secondary_range": "transverse speed min/max m/s",
+        "width": "200–8192 pixels",
+        "height": "200–8192 pixels, max 32 MP",
+        "vectors": "boolean",
+        "vector_grid": "5–150 approximate vector density control",
+        "vector_mode": "in_plane or transverse",
+        "vector_sampling": "uniform screen-plane grid (default) or native mesh nodes",
+        "vector_density": "uniform or transverse_speed (binned density by actual transverse speed)",
+        "density_edges_m_s": "strictly increasing shared SI bin edges; default [0,5,15,30,60,200]",
+        "density_grids": "increasing screen-grid resolutions by bin; default [24,36,54,80,110]",
+        "vector_wall_clearance_m": "minimum native WallDistance for a seed, metres; default 0",
+        "vector_wall_clearance_factor": "0 disables length-dependent clearance; otherwise 1–10; scalar margin = d - max(minimum, factor * local glyph length) - padding",
+        "vector_wall_padding_m": "extra additive scalar clipping margin in metres, default 0; positive constant-length values require uniform density and uniform sampling",
+        "vector_length_mode": "constant (default) or magnitude; magnitude requires uniform density",
+        "vector_length_scale_s": "physical length per SI projected speed: L[m] = speed[m/s] * scale[s], default 2e-6; only used for magnitude mode",
+        "vector_length_fraction": "constant glyph length / camera width, default .008",
+        "vector_line_width": "native arrow line width, default .65",
+        "vector_tip_scale": "arrowhead scale, default .5",
+        "vector_constant_tip_size": "boolean, default false; keep head size proportional to local glyph length",
+        "vector_glyph_style": "filled_2d (default), wireframe_2d, or head_3d_tail_2d; fixed native styles",
+        "show_legend": "boolean",
+        "export_legend_images": "boolean; extra native images with scalar legends",
+        "export_vector_samples": "boolean, default false; export native global Velocity X/Y/Z, WallDistance and laboratory coordinates as job-local vector_samples.csv",
+        "sample_columns": "5–300 integer nodes across the camera width, default 85; columns*rows at most 60000",
+        "sample_rows": "5–300 integer nodes across the camera height, default 43; native PlaneProbe resolution is node count minus one"
+      },
+      "result": "primary.png, transverse.png, vectors.png (if requested), vector_samples.csv (if requested), and native field/camera/minmax/sample provenance metadata.",
+      "definitions": {
+        "primary": "dot(V, flow_direction)",
+        "secondary": "sqrt(max(0, |V|^2-primary^2))",
+        "in_plane_vectors": "V projected onto the section plane",
+        "transverse_vectors": "V perpendicular to flow_direction, then projected onto section plane"
+      }
+    }
+  },
+  "persistence": "No iterations, mesh generation, or source overwrite. Only explicit repair saves a fresh copy.",
+  "exact_names": "Use region/boundary qualified names for boundaries; use region:NAME, part:NAME, or geometry:NAME to disambiguate object categories, or plain exact names when unique. Ambiguity is an error."
+}

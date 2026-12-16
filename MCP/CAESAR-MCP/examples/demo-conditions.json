@@ -1,0 +1,17 @@
+{
+  "material_description": "DEMO generic carbon steel, user defined constants",
+  "elastic_modulus_mpa": 200000.0,
+  "poisson_ratio": 0.3,
+  "pipe_density_kg_m3": 7850.0,
+  "fluid_density_kg_m3": 1000.0,
+  "temperature_c": 21.11111111111111,
+  "ambient_c": 21.11111111111111,
+  "pressure_mpa": 1.0,
+  "allowable_mpa": 138.0,
+  "yield_mpa": 240.0,
+  "insulation_mm": 0.0,
+  "insulation_density_kg_m3": 0.0,
+  "corrosion_mm": 0.0,
+  "mill_tolerance_percent": 12.5,
+  "anchor_node": 10
+}

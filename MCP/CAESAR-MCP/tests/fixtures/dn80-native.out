@@ -1,0 +1,155 @@
+
+
+CAESAR II 2019  Ver.11.00.00.4800,  (Build 190424)   Date: NOV 13, 2026   Time: 22:9
+
+工作项名称: MODEL
+
+Licensed To: anonymized generated demonstration
+
+节点位移 REPORT: 节点位移
+
+CASE 1 (SUS) W+P1
+
+
+
+ 
+
+ 
+
+
+
+   节点	    DX in.	    DY in.	    DZ in.	   RX deg.	   RY deg.	   RZ deg.
+
+
+
+   10	    0.0000	   -0.0000	    0.0000	    0.0000	    0.0000	    0.0000
+
+   20	    0.0000	   -0.0001	    0.0000	    0.0000	    0.0000	    0.0000
+
+
+
+
+
+
+
+CAESAR II 2019  Ver.11.00.00.4800,  (Build 190424)   Date: NOV 13, 2026   Time: 22:9
+
+工作项名称: MODEL
+
+Licensed To: anonymized generated demonstration
+
+B31.3 单元应力 REPORT: 单元应力
+
+CASE 1 (SUS) W+P1
+
+
+
+ 
+
+ 
+
+管道规范 (1 of 1): B31.3 -2016, Jan 31, 2017                       
+
+
+
+ SLP 列显示纵向压力应力。
+
+
+
+
+
+ 应力评定校核通过      : LOADCASE 1 (SUS) W+P1
+
+
+
+最大应力: (lb./sq.in.) 
+
+比率 (%):                         3.5       @节点     20  
+
+规范:                           698.8       许用值:      20015.2  
+
+SLP                           698.8       @节点     10  
+
+F/A                            45.0       @节点     10  
+
+弯曲                              0.0       @节点     10  
+
+扭转                              0.0       @节点     10  
+
+SIF/SSI 平面内                     1.0       @节点     10  
+
+SIF/SSI 平面外                     1.0       @节点     10  
+
+SIF/SSI 扭转                      1.0       @节点     10  
+
+SIF/SSI 轴向                      1.0       @节点     10  
+
+
+
+
+
+   节点	     SLP	     F/A	      弯曲	      扭转	 SIF/SSI	 SIF/SSI	 SIF/SSI	 SIF/SSI	      规范	     许用值	 比率 %
+
+     	lb./sq.in.	lb./sq.in.	lb./sq.in.	lb./sq.in.	     平面内	     平面外	      扭转	      轴向	lb./sq.in.	lb./sq.in.	
+
+
+
+   10	   698.8	   -45.0	     0.0	     0.0	   1.000	   1.000	   1.000	   1.000	   653.8	 20015.2	  3.3	
+
+   20	   698.8	     0.0	     0.0	     0.0	   1.000	   1.000	   1.000	   1.000	   698.8	 20015.2	  3.5	
+
+
+
+
+
+
+
+CAESAR II 2019  Ver.11.00.00.4800,  (Build 190424)   Date: NOV 13, 2026   Time: 22:9
+
+工作项名称: MODEL
+
+Licensed To: anonymized generated demonstration
+
+约束反力 REPORT: 约束荷载
+
+CASE 1 (SUS) W+P1
+
+
+
+ 
+
+ 
+
+
+
+   节点	    FX lb.	    FY lb.	    FZ lb.	 MX ft.lb.	 MY ft.lb.	 MZ ft.lb.	       约束 类型/标签
+
+
+
+   10	         0	       -74	         0	       0.0	       0.0	       0.0	TYPE=Rigid ANC;
+
+
+
+
+
+
+
+
+
+	
+	
+		
+	
+	LISTING OF STATIC LOAD CASES FOR THIS ANALYSIS
+	
+	1 (SUS) W+P1
+	
+	 
+	TABLE OF CONTENTS -- STATIC OUTPUT
+-PAGE-	---REPORT / LOAD CASE---
+	 
+1		        1 (SUS) W+P1
+2	B31.3 	        1 (SUS) W+P1
+3		        1 (SUS) W+P1
+4	Warnings
+	        GENERAL

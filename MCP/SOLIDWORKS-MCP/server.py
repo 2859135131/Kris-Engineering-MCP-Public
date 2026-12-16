@@ -37,14 +37,15 @@ LOCAL_WRITE = ToolAnnotations(
 server = MCPServer(
     name="solidwork-mcp",
     title="Local SOLIDWORKS and STEP tools",
-    version="0.3.0",
-    description="Inspect, extract and compare STEP geometry. Create native SOLIDWORKS parts and assemblies.",
+    version="0.4.0",
+    description="Inspect and compare STEP geometry. Create native models and export SOLIDWORKS views.",
     instructions=(
         "Use local filesystem paths. Inspect STEP solids and surface models before choosing extraction IDs. "
         "Extraction creates a new STEP file and never overwrites an existing path. "
         "Native import saves into a new or empty output directory. "
         "Status never launches SOLIDWORKS. Opening and native import may launch it. "
-        "New parts and assemblies require an empty output folder and use millimeters."
+        "New parts and assemblies require an empty output folder and use millimeters. "
+        "View export requires the active saved model's expected_path and never saves the document."
     ),
     log_level="WARNING",
 )
@@ -158,6 +159,28 @@ def step_layer_members(path: str, layer: str) -> dict[str, Any]:
 
 
 @server.tool(annotations=LOCAL_WRITE)
+def step_export_assembly(
+    components: list[dict[str, Any]], output: str
+) -> dict[str, Any]:
+    """Combine local STEP files into a new coloured STEP AP242 assembly.
+
+    Each component requires path. Optional name, offset_mm [x,y,z], angle_deg
+    around +Z, and color [r,g,b] in [0,1]. Rotation precedes translation.
+    Verifies geometry, placement, colours and shared definitions by re-reading.
+    Runs offline. The output folder must exist and the file must be new.
+    """
+    destination = _step_output(output)
+    rows = []
+    for item in components:
+        if not isinstance(item.get("path"), str):
+            raise ToolError("Each component requires a local STEP path.")
+        rows.append({**item, "path": str(_step_input(item["path"]))})
+    if not rows:
+        raise ToolError("Supply at least one component.")
+    return _invoke("step_assembly", "export_isolated", rows, str(destination))
+
+
+@server.tool(annotations=LOCAL_WRITE)
 def step_extract_assembly(
     path: str, groups: dict[str, list[int]], output: str
 ) -> dict[str, Any]:
@@ -200,13 +223,17 @@ def step_validate(path: str) -> dict[str, Any]:
 
 
 @server.tool(annotations=READ_ONLY)
-def step_mass_properties(path: str, density_kg_m3: float | None = None) -> dict[str, Any]:
+def step_mass_properties(
+    path: str, density_kg_m3: float | None = None
+) -> dict[str, Any]:
     """Measure closed STEP solids: summed volume (mm³), area (mm²), and centroid (mm).
 
     Mass (kg) requires a supplied uniform density (kg/m³). No material is guessed.
     Separate solids are not fused; overlapping volumes and shared faces count per solid.
     """
-    return _invoke("step_tools", "mass_properties", str(_step_input(path)), density_kg_m3)
+    return _invoke(
+        "step_tools", "mass_properties", str(_step_input(path)), density_kg_m3
+    )
 
 
 @server.tool(annotations=READ_ONLY)
@@ -292,6 +319,37 @@ def solidworks_create_assembly(
         template=str(_local_path(template)) if template else None,
         export_step=export_step,
         launch=launch,
+    )
+
+
+@server.tool(annotations=LOCAL_WRITE)
+def solidworks_export_view(
+    expected_path: str,
+    output_path: str,
+    direction: list[float] | None = None,
+    width: int = 1900,
+    height: int = 1760,
+    fit_view: bool = True,
+    restore_view: bool = True,
+) -> dict[str, Any]:
+    """Export the active saved SLDPRT or SLDASM to a new BMP without saving the model.
+
+    expected_path must match ActiveDoc. No documents are opened or activated and the
+    application is never launched. direction points from model to viewer, default
+    [0,-1,0], with Z upward. Dimensions use positive integer pixels. By default the
+    original orientation, zoom and translation are restored, including after failure.
+    Current display settings and selections are retained. Existing outputs are refused.
+    """
+    return _invoke(
+        "view_export",
+        "export_view",
+        str(_local_path(expected_path)),
+        str(_local_path(output_path)),
+        direction=direction,
+        width=width,
+        height=height,
+        fit_view=fit_view,
+        restore_view=restore_view,
     )
 
 

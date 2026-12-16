@@ -180,19 +180,17 @@ def _extrude(m, plane, feature):
             if kind == "circle":
                 x, y, r = data
                 call(sm, "CreateCircleByRadius", x / 1000, y / 1000, 0.0, r / 1000)
-            elif kind == "rect":
-                x, y, w, h = data
-                call(
-                    sm,
-                    "CreateCornerRectangle",
-                    (x - w / 2) / 1000,
-                    (y - h / 2) / 1000,
-                    0.0,
-                    (x + w / 2) / 1000,
-                    (y + h / 2) / 1000,
-                    0.0,
-                )
             else:
+                if kind == "rect":
+                    x, y, w, h = data
+                    # Explicit AddToDB lines avoid rectangle inference snapping
+                    # the supplied corners to nearby projected geometry.
+                    data = [
+                        (x - w / 2, y - h / 2),
+                        (x + w / 2, y - h / 2),
+                        (x + w / 2, y + h / 2),
+                        (x - w / 2, y + h / 2),
+                    ]
                 for (x, y), (u, v) in zip(data, data[1:] + data[:1]):
                     call(
                         sm,

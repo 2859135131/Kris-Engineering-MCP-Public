@@ -10,6 +10,7 @@ import argparse
 import asyncio
 import json
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -17,12 +18,15 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 BASE_DIR = Path(__file__).resolve().parent
+EXPECTED_VERSION = "0.4.0"
 EXPECTED_TOOLS = {
     "solidworks_create_part",
     "solidworks_create_assembly",
+    "solidworks_export_view",
     "step_clearance",
     "step_inspect",
     "step_layer_members",
+    "step_export_assembly",
     "step_extract_assembly",
     "solidworks_inspect_active",
     "step_extract",
@@ -68,6 +72,7 @@ async def run(
             assert initialized.server_info.name == "solidwork-mcp", (
                 initialized.server_info
             )
+            assert initialized.server_info.version == EXPECTED_VERSION
             listed = await session.list_tools()
             names = {tool.name for tool in listed.tools}
             assert EXPECTED_TOOLS <= names, (
@@ -89,6 +94,43 @@ async def run(
                     tool, {"name": "Sample", "output_dir": str(BASE_DIR), **arguments}
                 )
                 assert rejected.is_error, f"{tool} accepted a nonempty folder"
+            rejected = await session.call_tool(
+                "step_export_assembly",
+                {"components": [], "output": str(BASE_DIR / "synthetic.step")},
+            )
+            assert rejected.is_error, "Empty assembly was accepted"
+            view_tool = next(
+                tool for tool in listed.tools if tool.name == "solidworks_export_view"
+            )
+            assert {"expected_path", "output_path"} <= set(
+                view_tool.input_schema["required"]
+            )
+            with tempfile.TemporaryDirectory(prefix="synthetic-view-smoke-") as folder:
+                model = Path(folder) / "Sample.SLDPRT"
+                model.write_bytes(b"synthetic placeholder, never opened by CAD")
+                image = Path(folder) / "existing.bmp"
+                image.write_bytes(b"keep unchanged")
+                output = str(Path(folder) / "new.bmp")
+                for arguments in (
+                    {"output_path": output},
+                    {
+                        "expected_path": str(model),
+                        "output_path": output,
+                        "direction": [0, 0, 0],
+                    },
+                    {"expected_path": str(model), "output_path": output, "width": 0},
+                    {"expected_path": str(model), "output_path": str(image)},
+                    {
+                        "expected_path": str(model),
+                        "output_path": str(Path(folder) / "new.png"),
+                    },
+                ):
+                    rejected = await session.call_tool(
+                        "solidworks_export_view", arguments
+                    )
+                    assert rejected.is_error, "View export accepted invalid inputs"
+                assert image.read_bytes() == b"keep unchanged"
+                assert not Path(output).exists()
             report = {
                 "ok": True,
                 "server": initialized.server_info.model_dump(
@@ -98,6 +140,7 @@ async def run(
                 "tools": sorted(names),
                 "rejected_url": True,
                 "rejected_non_step": True,
+                "rejected_view_inputs": True,
             }
             if desktop:
                 status = _payload(await session.call_tool("solidworks_status", {}))

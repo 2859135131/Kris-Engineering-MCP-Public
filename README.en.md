@@ -6,7 +6,7 @@ The code and documentation are available under the [MIT License](LICENSE). Third
 
 Each integration runs locally over stdio. The five source trees, examples and tests are regular files. Personal report templates and sign-in credentials are not distributed.
 
-> **5 services · 119 tools.** Download all five integrations in one ZIP. The installer does not supply engineering software, license files or access to project data.
+> **5 services · 121 tools.** Download all five integrations in one ZIP. The installer does not supply engineering software, license files or access to project data.
 
 ## Choose a server
 
@@ -16,7 +16,7 @@ Each integration runs locally over stdio. The five source trees, examples and te
 | Computational fluid dynamics | [STAR-CCM+](MCP/STAR-CCM-MCP) | Analyze monitor CSVs, inspect SIM reports, export frames and sections, repair bindings | `starccm` |
 | Pipe stress | [CAESAR II](MCP/CAESAR-MCP) | Check inputs and load cases, prepare analyses and read existing results | `caesar-ii` |
 | 3D piping design | [AVEVA E3D](MCP/E3D-MCP) | Preview piping, export bundles and count explicit components offline | `aveva-e3d` |
-| Mechanical design | [SOLIDWORKS](MCP/SOLIDWORKS-MCP) | Extract STEP geometry, compute mass properties, check clearance and interference, create native extrusions and fixed assemblies | `solidworks` |
+| Mechanical design | [SOLIDWORKS](MCP/SOLIDWORKS-MCP) | Extract STEP geometry, compute mass properties, check interference, build native parts and assemblies, and export model views and AP242 assemblies | `solidworks` |
 
 ## Quick start
 

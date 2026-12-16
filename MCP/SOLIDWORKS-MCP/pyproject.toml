@@ -1,6 +1,6 @@
 [project]
 name = "solidwork-mcp"
-version = "0.3.0"
+version = "0.4.0"
 description = "Local SOLIDWORKS automation and STEP geometry tools over MCP stdio"
 requires-python = ">=3.13"
 dependencies = [
@@ -13,5 +13,5 @@ dependencies = [
 extend-select = ["I"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["native_build", "step_clearance", "step_tools", "sw_bridge"]
+known-first-party = ["native_build", "step_assembly", "step_clearance", "step_tools", "sw_bridge", "view_export"]
 known-third-party = ["mcp", "OCP"]

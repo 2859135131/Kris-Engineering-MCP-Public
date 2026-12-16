@@ -6,7 +6,7 @@ import unittest
 from contextlib import nullcontext
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import native_build as native
 
@@ -31,6 +31,121 @@ class NativeBuildTests(unittest.TestCase):
         for name, guard in self.guards.items():
             with self.subTest(desktop_boundary=name):
                 guard.assert_not_called()
+
+    def _mock_extrusion(self, add_to_db=False):
+        sketch = SimpleNamespace(
+            AddToDB=add_to_db,
+            ActiveSketch=object(),
+            InsertSketch=Mock(),
+            _FlagAsMethod=Mock(),
+        )
+
+        def create_geometry(*coordinates):
+            self.assertTrue(sketch.AddToDB, "Geometry must bypass sketch inference")
+            return object()
+
+        sketch.CreateLine = Mock(side_effect=create_geometry)
+        sketch.CreateCircleByRadius = Mock(side_effect=create_geometry)
+        sketch.CreateCornerRectangle = Mock(
+            side_effect=AssertionError("Rectangle inference must not be invoked")
+        )
+        model = SimpleNamespace(
+            SketchManager=sketch,
+            FeatureManager=SimpleNamespace(
+                FeatureExtrusion3=Mock(return_value=SimpleNamespace(Name="")),
+                _FlagAsMethod=Mock(),
+            ),
+            ClearSelection2=Mock(),
+            _FlagAsMethod=Mock(),
+        )
+        plane = SimpleNamespace(Select2=Mock(return_value=True), _FlagAsMethod=Mock())
+        return model, plane, sketch
+
+    def test_rectangle_uses_four_exact_closed_edges(self):
+        feature = native._features(
+            [
+                {
+                    "name": "SyntheticPlate",
+                    "depth_mm": 8,
+                    "profiles": [{"rect": [12.5, -37.25, 81.5, 46.5]}],
+                }
+            ]
+        )[0]
+        expected = [
+            (-0.02825, -0.0605, 0.0, 0.05325, -0.0605, 0.0),
+            (0.05325, -0.0605, 0.0, 0.05325, -0.014, 0.0),
+            (0.05325, -0.014, 0.0, -0.02825, -0.014, 0.0),
+            (-0.02825, -0.014, 0.0, -0.02825, -0.0605, 0.0),
+        ]
+        for initial_state in (False, True):
+            with self.subTest(initial_add_to_db=initial_state):
+                model, plane, sketch = self._mock_extrusion(initial_state)
+                self.assertEqual(
+                    native._extrude(model, plane, feature), "SyntheticPlate"
+                )
+                actual = [call.args for call in sketch.CreateLine.call_args_list]
+                self.assertEqual(actual, expected)
+                for edge, following in zip(actual, actual[1:] + actual[:1]):
+                    self.assertEqual(edge[3:], following[:3])
+                self.assertAlmostEqual(actual[0][3] - actual[0][0], 0.0815)
+                self.assertAlmostEqual(actual[1][4] - actual[1][1], 0.0465)
+                self.assertIs(sketch.AddToDB, initial_state)
+                sketch.CreateCornerRectangle.assert_not_called()
+                self.assertEqual(
+                    [call.args for call in sketch.InsertSketch.call_args_list],
+                    [(True,), (True,)],
+                )
+
+    def test_rectangles_bypass_inference_near_circle(self):
+        # The synthetic circle is only 0.002 mm from each rectangle edge.
+        feature = native._features(
+            [
+                {
+                    "depth_mm": 1,
+                    "profiles": [
+                        {"circle": [0, 0, 5]},
+                        {"rect": [10.002, 0, 10, 8]},
+                        {"rect": [-10.002, 0, 10, 8]},
+                    ],
+                }
+            ]
+        )[0]
+        model, plane, sketch = self._mock_extrusion()
+        native._extrude(model, plane, feature)
+        actual = [call.args for call in sketch.CreateLine.call_args_list]
+        expected = [
+            (0.005002, -0.004, 0.0, 0.015002, -0.004, 0.0),
+            (0.015002, -0.004, 0.0, 0.015002, 0.004, 0.0),
+            (0.015002, 0.004, 0.0, 0.005002, 0.004, 0.0),
+            (0.005002, 0.004, 0.0, 0.005002, -0.004, 0.0),
+            (-0.015002, -0.004, 0.0, -0.005002, -0.004, 0.0),
+            (-0.005002, -0.004, 0.0, -0.005002, 0.004, 0.0),
+            (-0.005002, 0.004, 0.0, -0.015002, 0.004, 0.0),
+            (-0.015002, 0.004, 0.0, -0.015002, -0.004, 0.0),
+        ]
+        for edge, wanted in zip(actual, expected, strict=True):
+            for coordinate, target in zip(edge, wanted, strict=True):
+                self.assertAlmostEqual(coordinate, target, places=15)
+        for edges in (actual[:4], actual[4:]):
+            for edge, following in zip(edges, edges[1:] + edges[:1]):
+                self.assertEqual(edge[3:], following[:3])
+        sketch.CreateCircleByRadius.assert_called_once_with(0.0, 0.0, 0.0, 0.005)
+        sketch.CreateCornerRectangle.assert_not_called()
+        self.assertFalse(sketch.AddToDB)
+
+    def test_rectangle_line_failure_restores_sketch_state(self):
+        feature = native._features(
+            [{"depth_mm": 1, "profiles": [{"rect": [0, 0, 10, 8]}]}]
+        )[0]
+        for initial_state in (False, True):
+            with self.subTest(initial_add_to_db=initial_state):
+                model, plane, sketch = self._mock_extrusion(initial_state)
+                sketch.CreateLine.side_effect = RuntimeError("Synthetic line failure")
+                with self.assertRaisesRegex(RuntimeError, "Synthetic line failure"):
+                    native._extrude(model, plane, feature)
+                self.assertIs(sketch.AddToDB, initial_state)
+                self.assertEqual(sketch.InsertSketch.call_count, 2)
+                model.FeatureManager.FeatureExtrusion3.assert_not_called()
 
     def test_number_vector_and_color_validation(self):
         self.assertEqual(native._number(100000), 100000.0)

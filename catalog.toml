@@ -49,7 +49,7 @@ name = "SOLIDWORKS"
 path = "MCP/SOLIDWORKS-MCP"
 category = "机械设计 / Mechanical design"
 repo = "2859135131/XJTU-Engineering-MCP-Public"
-revision = "65a74a5a1e4389c0f0f9b98916133cded2462c63"
+revision = "b1b657aade62bac0114d156136996fc8b98e1bec"
 
 [solidworks.env]
 PYTHONUTF8 = "1"

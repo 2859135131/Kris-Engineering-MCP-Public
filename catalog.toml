@@ -3,7 +3,7 @@ name = "Abaqus"
 path = "MCP/Abaqus-MCP"
 category = "有限元分析 / Finite elements"
 repo = "2859135131/XJTU-Engineering-MCP-Public"
-revision = "ff2da914db344aa22fc802b61a4d72e582f7c695"
+revision = "b94a1165a42017bb1e52819f87fb69e454bec14c"
 module = "abaqus_mcp.server"
 
 [abaqus.env]
@@ -11,6 +11,30 @@ ABAQUS_EXECUTABLE = "<path-to-abaqus.bat>"
 ABAQUS_ALLOWED_ROOTS = '["<absolute-odb-directory>"]'
 ABAQUS_OUTPUT_ROOT = "<separate-output-directory>"
 ABAQUS_TIMEOUT_SECONDS = "900"
+
+[comsol]
+name = "COMSOL Multiphysics"
+path = "MCP/COMSOL-MCP"
+category = "多物理场 / Multiphysics"
+repo = "2859135131/XJTU-Engineering-MCP-Public"
+revision = "d2225b5930a35479c53805f233d0570d0816b058"
+
+[comsol.env]
+COMSOL_INPUT_ROOT = "<trusted-input-directory>"
+COMSOL_ENABLE_NATIVE = "0"
+COMSOL_ENABLE_SOLVE = "0"
+
+[ansys]
+name = "Ansys Workbench"
+path = "MCP/ANSYS-MCP"
+category = "工程仿真 / Engineering simulation"
+repo = "2859135131/XJTU-Engineering-MCP-Public"
+revision = "c727f7439299fd8cdb4d9464939258755834501e"
+
+[ansys.env]
+ANSYS_INPUT_ROOT = "<trusted-input-directory>"
+ANSYS_ROOT = "<ansys-release-directory>"
+ANSYS_ENABLE_WORKBENCH = "0"
 
 [starccm]
 name = "STAR-CCM+"

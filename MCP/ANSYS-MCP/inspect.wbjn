@@ -1,0 +1,24 @@
+import json
+import os
+
+Open(FilePath=os.environ["XJTU_WB_PROJECT"])
+state = {"systems": [], "parameters": {}}
+for system in GetAllSystems():
+    components = []
+    for name in ["Engineering Data", "Geometry", "Mesh", "Model", "Setup", "Solution", "Results"]:
+        try:
+            component = system.GetComponent(Name=name)
+        except Exception:
+            continue
+        if component is not None:
+            components.append(name)
+    state["systems"].append({"name": system.Name, "display": system.DisplayText, "components": components})
+
+for parameter in Parameters.GetAllParameters():
+    point = Parameters.GetDesignPoint(Name="0")
+    state["parameters"][str(parameter.Name)] = {
+        "name": unicode(parameter.DisplayText),
+        "value": unicode(point.GetParameterValue(Parameter=parameter)),
+    }
+with open(os.environ["XJTU_WB_REPORT"], "w") as report:
+    json.dump(state, report)

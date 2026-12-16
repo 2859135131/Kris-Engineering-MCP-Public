@@ -7,12 +7,14 @@
 | 工具 | 本仓库服务入口 | 维护位置 |
 | --- | --- | --- |
 | [Abaqus](Abaqus-MCP/) | [src/abaqus_mcp/server.py](Abaqus-MCP/src/abaqus_mcp/server.py) | [本仓库](../README.md) |
+| [COMSOL Multiphysics](COMSOL-MCP/) | [server.py](COMSOL-MCP/server.py) | [本仓库](../README.md) |
+| [Ansys Workbench](ANSYS-MCP/) | [server.py](ANSYS-MCP/server.py) | [本仓库](../README.md) |
 | [STAR-CCM+](STAR-CCM-MCP/) | [src/starccm_mcp/server.py](STAR-CCM-MCP/src/starccm_mcp/server.py) | [本仓库](../README.md) |
 | [CAESAR II](CAESAR-MCP/) | [server.py](CAESAR-MCP/server.py) | [本仓库](../README.md) |
 | [AVEVA E3D](E3D-MCP/) | [server.py](E3D-MCP/server.py) | [本仓库](../README.md) |
 | [SOLIDWORKS](SOLIDWORKS-MCP/) | [server.py](SOLIDWORKS-MCP/server.py) · [质量属性](SOLIDWORKS-MCP/README.md#step-质量属性) · [AP242 装配](SOLIDWORKS-MCP/README.md#多文件-step-装配) · [视图](SOLIDWORKS-MCP/README.md#导出模型视图) · [原生建模与间隙检查示例](SOLIDWORKS-MCP/README.md#原生建模示例) | [本仓库](../README.md) |
 
-五套服务均可独立安装，`catalog.toml` 记录各目录的 Git 树 SHA。功能说明见[对比与示例](../docs/capabilities.md)。CAESAR II 从空白文档生成报告，E3D 的示例项目登录信息须在本机提供。
+七套服务均可独立安装，`catalog.toml` 记录各目录的 Git 树 SHA。功能说明见[对比与示例](../docs/capabilities.md)。CAESAR II 从空白文档生成报告，E3D 的示例项目登录信息须在本机提供。
 
 These are regular files, not Git submodules. Revisions identify bundled Git trees; see the [hub-specific tools](../docs/capabilities.md). Use the [hub setup guide](../docs/setup.md#english) and adapt the generated templates to your machine.
 

@@ -6,13 +6,15 @@
 
 需要从 Abaqus 的 ODB 导出应力云图，还是把 E3D 管线交给 CAESAR II 做分析准备？从下表选择对应的 MCP 服务即可，不必安装整套工具。
 
-> **五套服务 · 121 个工具** · 本仓库包含五套 MCP 的源码、示例和测试，不含个人报告模板或登录凭据。下载一个 ZIP 即可取得全部源码，不依赖其他源码仓库。工程软件及其许可证需要自行准备。
+> **七套服务 · 133 个工具** · 一个 ZIP 包含全部服务源码、示例和测试。工程软件及其许可证需要自行准备。COMSOL 和 Ansys 默认仅启用离线检查。
 
 ## 按工作选工具
 
 | 领域 | 服务与源码 | 适用任务 | 安装 ID |
 | :--- | :--- | :--- | :--- |
-| 有限元分析 | [Abaqus](MCP/Abaqus-MCP) | 检查 ODB、导出历程曲线 CSV 与 Viewer 云图 | `abaqus` |
+| 有限元分析 | [Abaqus](MCP/Abaqus-MCP) | 检查作业日志、统计 ODB 场变量、导出历程曲线 CSV 与 Viewer 云图 | `abaqus` |
+| 多物理场 | [COMSOL Multiphysics](MCP/COMSOL-MCP) | 统计导出表，检查 MPH 模型、参数和解序列，按授权运行指定研究 | `comsol` |
+| 工程仿真 | [Ansys Workbench](MCP/ANSYS-MCP) | 检查工程系统和参数、核对平衡方程与网格细化趋势 | `ansys` |
 | 计算流体力学 | [STAR-CCM+](MCP/STAR-CCM-MCP) | 检查 SIM 报告、分析监测 CSV、导出历史帧与截面、修复绑定 | `starccm` |
 | 管道应力分析 | [CAESAR II](MCP/CAESAR-MCP) | 核对管道输入与工况，准备分析、读取已有结果 | `caesar-ii` |
 | 三维管道设计 | [AVEVA E3D](MCP/E3D-MCP) | 预演布管，导出交换包并离线统计管件 | `aveva-e3d` |
@@ -33,9 +35,10 @@ python install.py
 | 目标 | 命令 |
 | :--- | :--- |
 | 只做有限元后处理 | `python install.py abaqus` |
+| COMSOL、Ansys 和 Abaqus | `python install.py comsol ansys abaqus` |
 | 管道建模与应力分析准备 | `python install.py aveva-e3d caesar-ii` |
 | STEP 几何检查与 SOLIDWORKS 原生建模 | `python install.py solidworks` |
-| 全部五个服务 | `python install.py --all` |
+| 全部七个服务 | `python install.py --all` |
 
 安装器读取 [MCP/](MCP/) 下的源码，为每个服务建立独立环境。首次安装可能需要联网下载 Python 和依赖。安装后，按[配置指南](docs/setup.md)把生成的 JSON 或 Codex TOML **复制到自己的配置中并填写实际路径**。不会自动修改客户端、启动求解器或打开工程。
 

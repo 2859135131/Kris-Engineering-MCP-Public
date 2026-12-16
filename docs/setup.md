@@ -4,7 +4,7 @@
 
 ## 准备环境
 
-推荐 Windows 10/11、Python 3.11 以上及 [uv](https://docs.astral.sh/uv/getting-started/installation/)。安装器使用 Python 标准库，uv 为每个服务准备 Python 3.13 环境。若本机缺少对应版本，uv 可能下载解释器。五个服务的源码已包含在[总仓库 ZIP](https://github.com/2859135131/XJTU-Engineering-MCP-Public/archive/refs/heads/main.zip) 中。解压后可直接安装，不需要 Git 或其他仓库的访问权限。首次安装通常需要联网获取依赖。
+推荐 Windows 10/11、Python 3.11 以上及 [uv](https://docs.astral.sh/uv/getting-started/installation/)。安装器使用 Python 标准库，uv 为每个服务准备 Python 3.13 环境。若本机缺少对应版本，uv 可能下载解释器。七个服务的源码已包含在[总仓库 ZIP](https://github.com/2859135131/XJTU-Engineering-MCP-Public/archive/refs/heads/main.zip) 中。解压后可直接安装，不需要 Git 或其他仓库的访问权限。首次安装通常需要联网获取依赖。
 
 在总仓库根目录运行：
 
@@ -32,7 +32,9 @@ python install.py abaqus starccm
 
 | 服务 | 本机设置 | 第一次连接建议 |
 | --- | --- | --- |
-| Abaqus | `ABAQUS_EXECUTABLE` 指向启动程序；`ABAQUS_ALLOWED_ROOTS` 为授权 ODB 目录；`ABAQUS_OUTPUT_ROOT` 为单独输出目录 | 用 `abaqus_list_history_outputs` 列出已保存的历程变量 |
+| Abaqus | `ABAQUS_EXECUTABLE` 指向启动程序；`ABAQUS_ALLOWED_ROOTS` 为授权 ODB 或分析日志目录；`ABAQUS_OUTPUT_ROOT` 为单独输出目录 | 用 `abaqus_monitor_analysis` 读取既有分析日志状态；无需启动 Abaqus |
+| [COMSOL](../MCP/COMSOL-MCP/) | `COMSOL_INPUT_ROOT` 为可信输入目录；`COMSOL_ENABLE_NATIVE` 和 `COMSOL_ENABLE_SOLVE` 默认均为 0 | `comsol_doctor` 和 `comsol_summarize_table` 无需启动 COMSOL |
+| [Ansys Workbench](../MCP/ANSYS-MCP/) | `ANSYS_INPUT_ROOT` 为可信输入目录；原生模式另需版本目录 `ANSYS_ROOT` 和 `ANSYS_ENABLE_WORKBENCH=1` | 默认用 `ansys_verify_equations` 检查合成 CSV |
 | STAR-CCM+ | `STARCCM_EXECUTABLE` 指向批处理或可执行文件；`STARCCM_ALLOWED_ROOTS` 为授权 SIM、SIMH 或监测 CSV 目录；`STARCCM_OUTPUT_ROOT` 为单独输出目录 | `starccm_analyze_monitor_csv` 仅需输入目录，不用启动程序或配置输出目录 |
 | CAESAR II | `CAESAR_INSTALL_DIR` 为软件安装目录；`CAESAR_JOBS_DIR` 为可写的独立工作目录；更新后重新安装以启用空白 Word 文档生成 | 查看能力，不导入或启动求解 |
 | AVEVA E3D | 在服务进程的本地环境设置 `E3D_APS_USER` 和 `E3D_APS_PASSWORD`，只用 APS 示例账号，不写入仓库；核对[本地使用说明](../MCP/E3D-MCP/README.md) | 用 `e3d_component_takeoff` 统计 `exports/` 下已有交换包，无需登录 |
@@ -41,6 +43,8 @@ python install.py abaqus starccm
 两个 `*_ALLOWED_ROOTS` 值都是**包含 JSON 数组的字符串**。例如在 TOML 的对应环境表里可写 `ABAQUS_ALLOWED_ROOTS = '["D:/demo/odb"]'`。只授权需要的目录，不要指向整块磁盘。不要将本地配置、模型、许可证或输出提交到 Git。
 
 ## 验证、升级和排障
+
+运行 `python install.py comsol ansys abaqus` 即可只安装这三项，原有 Abaqus 无需注册第二次。COMSOL 和 Ansys 使用输入目录下的相对文件名。仅对可信工程副本开启原生模式；外部依赖和模型自身的行为不受目录检查约束。
 
 - 重新连接后先列出工具，核对服务名。列出工具不代表商业软件可运行、授权正常或计算通过。
 - 找不到服务源码时，请确认已经解压整个 ZIP，且 `install.py`、`catalog.toml` 与 `MCP/` 位于同一目录，不要单独下载脚本。
@@ -57,5 +61,8 @@ python install.py abaqus starccm
 4. Replace every `<...>` before starting the client. For Abaqus and STAR-CCM+, provide the launcher, narrowly scoped input directories as a JSON-array **string**, and a separate output folder. For CAESAR II, specify the installation and job directories. Reinstall CAESAR II to generate Word reports from a blank document. For E3D, supply `E3D_APS_USER` and `E3D_APS_PASSWORD` in the local server environment only. Use sample credentials, never production ones. On Windows, `python install.py solidworks` requires no path placeholders. Run the [synthetic geometry, clearance, placement, AP242 and view restoration tests](../MCP/SOLIDWORKS-MCP/README.md) first. Native modeling requires a licensed SOLIDWORKS session and local templates.
 
 For offline use, the STAR monitor CSV reader only needs `STARCCM_ALLOWED_ROOTS`. E3D component counts use existing bundles under `exports/` without login. STEP mass properties need no desktop session. Restart updated services and refresh the tool list.
+
+Run `python install.py comsol ansys abaqus` for the three simulation integrations. Use relative input names under `COMSOL_INPUT_ROOT` and `ANSYS_INPUT_ROOT`. Native access requires trusted project copies, licensed software and local opt-in (`COMSOL_ENABLE_NATIVE=1` or `ANSYS_ENABLE_WORKBENCH=1` with `ANSYS_ROOT` pointing to the release folder). COMSOL solves also require `COMSOL_ENABLE_SOLVE=1` and explicit confirmation. Offline CSV checks need neither application.
+
 5. Reconnect and list tools before opening any project. Verify vendor software and licenses independently. Use disposable project copies for operations that write data.
 6. To upgrade, extract a new ZIP into a separate folder or pull a clean checkout with `git pull --ff-only`, rerun setup and update paths in your client. To disable a server, remove its client entry first. Keep user data outside the installation tree.

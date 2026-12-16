@@ -1,0 +1,9 @@
+[project]
+name = "xjtu-ansys-mcp"
+version = "0.1.0"
+description = "Ansys Workbench inspection and offline verification over MCP"
+requires-python = ">=3.11"
+dependencies = ["mcp>=1.27,<2", "pydantic>=2.11,<3"]
+
+[tool.uv]
+package = false

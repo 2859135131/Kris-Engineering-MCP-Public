@@ -5,11 +5,12 @@ from functools import lru_cache
 from typing import Annotated
 
 from mcp.server.fastmcp import FastMCP
-from pydantic import Field
+from pydantic import Field, FiniteFloat
 
 from .config import Config
 from .jobs import JobManager
 from .models import Contour
+from .monitor import monitor
 
 mcp = FastMCP("Abaqus Postprocessing", instructions=(
     "Inspect fields and frames before exporting contours. List history outputs before exporting a curve. "
@@ -35,6 +36,23 @@ def abaqus_doctor() -> dict:
 def abaqus_inspect_odb(odb_path: str) -> dict:
     """Submit read-only native ODB metadata inspection. Returns steps, times, fields and sets."""
     return manager().submit("inspect", odb_path)
+
+
+@mcp.tool(annotations={"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False})
+def abaqus_monitor_analysis(filename: str, since: Annotated[FiniteFloat, Field(ge=0)] | None = None) -> dict:
+    """Check bounded log tails by absolute .sta/.log path, optionally filtering by Unix mtime. Not live CAE status."""
+    return monitor(manager().config, filename, since)
+
+
+@mcp.tool(annotations={"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False})
+def abaqus_field_summary(odb_path: str, step: str, variable: str, frame: int = -1,
+                         component: str | None = None) -> dict:
+    """Queue min/max/count for a real scalar field or an exact saved component (e.g. U2). No averaging."""
+    if not step.strip() or not variable.strip() or (component is not None and not component.strip()):
+        raise ValueError("Use exact names returned by abaqus_inspect_odb")
+    return manager().submit("field_summary", odb_path, field={
+        "step": step, "variable": variable, "frame": frame, "component": component,
+    })
 
 
 @mcp.tool(annotations={"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False})

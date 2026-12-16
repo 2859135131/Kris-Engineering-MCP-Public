@@ -28,6 +28,8 @@ The process speaks MCP over standard input/output. Abaqus stdout and stderr go t
 | --- | --- |
 | `abaqus_doctor` | Launcher and input/output configuration |
 | `abaqus_inspect_odb` | Background inspection of steps, saved frames, fields, components, invariants and sets |
+| `abaqus_field_summary` | Background count and extrema for a real scalar field or an exact component, without averaging |
+| `abaqus_monitor_analysis` | Offline analysis file evidence, distinct from the MCP postprocessing queue |
 | `abaqus_list_history_outputs` | Page through saved history regions and variables for one step |
 | `abaqus_export_history` | Export one saved curve to `history.csv` via Abaqus Python, without Viewer |
 | `abaqus_export_contours` | Background job exporting 1–100 native PNG figures |
@@ -36,6 +38,12 @@ The process speaks MCP over standard input/output. Abaqus stdout and stderr go t
 | `abaqus_read_job_result` | Metadata or verified PNG artifacts after completion |
 
 Always inspect an ODB first. Wait for `completed` or `failed` before reading results. Job submission alone does not establish that a figure was generated.
+
+**Field statistics.** Use `abaqus_field_summary(odb_path, step="Sample", variable="U", component="U2", frame=-1)` on saved data. Poll with `abaqus_job_status` and retrieve the summary with `abaqus_read_job_result`. Specify an exact component for vectors and tensors. Mixed positions, complex fields, nonfinite and empty data are rejected. No extrapolation or unit conversion.
+
+**Analysis monitor.** Pass an absolute path such as `demo.sta` under `ABAQUS_ALLOWED_ROOTS`. The monitor reads at most 256 KiB from the end of each same-stem .sta/.log/.msg/.dat, checks for a .lck and returns marker states and diagnostic counts, not raw logs. Optional `since` filters files by Unix modification time. A lock, conflicting markers or missing terminal evidence means unknown. Old files can be misleading: use a fresh directory for each run. This does not query, submit or stop a solver.
+
+These two tools adapt the file monitoring and field summary logic of [Whfkl/Abaqus-Control-MCP @ 53d3243448](https://github.com/Whfkl/Abaqus-Control-MCP/tree/53d32434481abca1d42d32653f32acf0d02559f5) (`abaqus_mcp_bridge/server.py`), under the [upstream MIT license](UPSTREAM_LICENSE.txt). The GUI plugin, network listener and arbitrary code execution are not included.
 
 **History workflow.** Submit `abaqus_list_history_outputs(odb_path, step="Sample", limit=50)`. Omit `step` to select the last step. Poll `abaqus_job_status` and read `abaqus_read_job_result`. Use `next_offset` for the next page (up to 200 items). Pass the returned step and exact region and variable names to `abaqus_export_history`, e.g. `step="Sample", region="Node DEMO-1.1", variable="RF1"`. Poll this new job too.
 

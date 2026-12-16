@@ -86,6 +86,48 @@ def inspect(odb):
             "units": "Abaqus stores no unit system. Interpret values using the model's consistent units."}
 
 
+def field_summary(odb, options):
+    step = options["step"]
+    variable = options["variable"]
+    component = options["component"]
+    if step not in odb.steps:
+        raise ValueError("Unknown analysis step")
+    frames = odb.steps[step].frames
+    index = options["frame"]
+    if not -len(frames) <= index < len(frames):
+        raise ValueError("Frame is outside the saved range")
+    frame = frames[index]
+    if variable not in frame.fieldOutputs:
+        raise ValueError("Field not saved in selected frame")
+    field = frame.fieldOutputs[variable]
+    if field.isComplex:
+        raise ValueError("Complex fields are not supported")
+    if component is not None:
+        if component not in field.componentLabels:
+            raise ValueError("Unknown component")
+        field = field.getScalarField(componentLabel=component)
+    if str(field.type) != "SCALAR":
+        raise ValueError("Choose an exact component for a vector or tensor")
+    count = 0
+    minimum = maximum = None
+    position = None
+    for item in field.values:
+        if position is not None and str(item.position) != position:
+            raise ValueError("Cannot combine different output positions")
+        position = str(item.position)
+        value = float(item.dataDouble if str(item.precision) == "DOUBLE_PRECISION" else item.data)
+        if math.isnan(value) or math.isinf(value):
+            raise ValueError("Nonfinite field value")
+        count += 1
+        minimum = value if minimum is None else min(minimum, value)
+        maximum = value if maximum is None else max(maximum, value)
+    if not count:
+        raise ValueError("No saved field values")
+    return {"step": step, "frame": index % len(frames), "frame_value": frame.frameValue,
+            "variable": variable, "component": component, "position": position, "count": count,
+            "minimum": minimum, "maximum": maximum, "units": "Original consistent model units"}
+
+
 def history_result(odb, request):
     options = request["history"]
     steps = list(odb.steps.keys())
@@ -253,6 +295,8 @@ def main():
         odb = openOdb(path=request["odb_path"], readOnly=True)
         if request["operation"] == "inspect":
             result = inspect(odb)
+        elif request["operation"] == "field_summary":
+            result = field_summary(odb, request["field"])
         elif request["operation"] in ("list_history", "export_history"):
             result = history_result(odb, request)
         elif request["operation"] == "export":

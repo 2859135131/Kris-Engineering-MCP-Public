@@ -4,7 +4,7 @@
 
 ## 准备环境
 
-推荐 Windows 10/11、Python 3.11 以上及 [uv](https://docs.astral.sh/uv/getting-started/installation/)。安装器使用 Python 标准库，uv 为每个服务准备 Python 3.13 环境。若本机缺少对应版本，uv 可能下载解释器。五个服务的源码已包含在[总仓库 ZIP](https://github.com/2859135131/Kris-Engineering-MCP-Public/archive/refs/heads/main.zip) 中。解压后可直接安装，不需要 Git 或其他仓库的访问权限。首次安装通常需要联网获取依赖。
+推荐 Windows 10/11、Python 3.11 以上及 [uv](https://docs.astral.sh/uv/getting-started/installation/)。安装器使用 Python 标准库，uv 为每个服务准备 Python 3.13 环境。若本机缺少对应版本，uv 可能下载解释器。五个服务的源码已包含在[总仓库 ZIP](https://github.com/2859135131/XJTU-Engineering-MCP-Public/archive/refs/heads/main.zip) 中。解压后可直接安装，不需要 Git 或其他仓库的访问权限。首次安装通常需要联网获取依赖。
 
 在总仓库根目录运行：
 

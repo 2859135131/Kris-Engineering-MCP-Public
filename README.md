@@ -1,8 +1,8 @@
-# Kris Engineering MCP
+# XJTU Engineering MCP
 
 本项目的代码及文档采用 [MIT 许可证](LICENSE)。第三方依赖及商业工程软件分别适用其自身许可。
 
-**机械设计、工程仿真与管道设计工具集** · [English](README.en.md) · [浏览全部源码](MCP/) · [下载完整 ZIP](https://github.com/2859135131/Kris-Engineering-MCP-Public/archive/refs/heads/main.zip) · [安装指南](docs/setup.md)
+**机械设计、工程仿真与管道设计工具集** · [English](README.en.md) · [浏览全部源码](MCP/) · [下载完整 ZIP](https://github.com/2859135131/XJTU-Engineering-MCP-Public/archive/refs/heads/main.zip) · [安装指南](docs/setup.md)
 
 需要从 Abaqus 的 ODB 导出应力云图，还是把 E3D 管线交给 CAESAR II 做分析准备？从下表选择对应的 MCP 服务即可，不必安装整套工具。
 
@@ -22,7 +22,7 @@
 
 ## 快速开始
 
-在 Windows 上准备 Python 3.11+ 和 [uv](https://docs.astral.sh/uv/getting-started/installation/)。[下载 ZIP](https://github.com/2859135131/Kris-Engineering-MCP-Public/archive/refs/heads/main.zip) 并解压，在包含 `install.py` 的目录打开 PowerShell。也可以直接克隆本仓库，不需要初始化子模块。
+在 Windows 上准备 Python 3.11+ 和 [uv](https://docs.astral.sh/uv/getting-started/installation/)。[下载 ZIP](https://github.com/2859135131/XJTU-Engineering-MCP-Public/archive/refs/heads/main.zip) 并解压，在包含 `install.py` 的目录打开 PowerShell。也可以直接克隆本仓库，不需要初始化子模块。
 
 ```powershell
 python install.py
@@ -51,6 +51,6 @@ CAESAR II 接口的分析准备成功不代表已经求解。模型写入、报�
 
 ## 加入目录
 
-想添加新的软件接口？可[提交收录建议](https://github.com/2859135131/Kris-Engineering-MCP-Public/issues/new?template=server.md)，或按[贡献指南](CONTRIBUTING.md)提交 Pull Request。无需邀请即可 Fork 并提出修改，由维护者审核合并。版本见 [catalog.toml](catalog.toml)，后续更新按[同步说明](docs/sync.md)手动引入。
+想添加新的软件接口？可[提交收录建议](https://github.com/2859135131/XJTU-Engineering-MCP-Public/issues/new?template=server.md)，或按[贡献指南](CONTRIBUTING.md)提交 Pull Request。无需邀请即可 Fork 并提出修改，由维护者审核合并。版本见 [catalog.toml](catalog.toml)，后续更新按[同步说明](docs/sync.md)手动引入。
 
 [发布前检查与许可状态](docs/release.md) · [安全反馈](SECURITY.md)

@@ -1,8 +1,8 @@
-# Kris Engineering MCP
+# XJTU Engineering MCP
 
 The code and documentation are available under the [MIT License](LICENSE). Third-party dependencies and commercial engineering software remain subject to their own licenses.
 
-**Mechanical design, simulation and piping tools for MCP clients** · [简体中文](README.md) · [Browse source](MCP/) · [Download ZIP](https://github.com/2859135131/Kris-Engineering-MCP-Public/archive/refs/heads/main.zip) · [Setup](docs/setup.md#english)
+**Mechanical design, simulation and piping tools for MCP clients** · [简体中文](README.md) · [Browse source](MCP/) · [Download ZIP](https://github.com/2859135131/XJTU-Engineering-MCP-Public/archive/refs/heads/main.zip) · [Setup](docs/setup.md#english)
 
 Each integration runs locally over stdio. The five source trees, examples and tests are regular files. Personal report templates and sign-in credentials are not distributed.
 
@@ -20,7 +20,7 @@ Each integration runs locally over stdio. The five source trees, examples and te
 
 ## Quick start
 
-Use Windows, Python 3.11+ and [uv](https://docs.astral.sh/uv/getting-started/installation/). [Download and extract the ZIP](https://github.com/2859135131/Kris-Engineering-MCP-Public/archive/refs/heads/main.zip) or clone this repository. Open PowerShell in the folder containing `install.py`.
+Use Windows, Python 3.11+ and [uv](https://docs.astral.sh/uv/getting-started/installation/). [Download and extract the ZIP](https://github.com/2859135131/XJTU-Engineering-MCP-Public/archive/refs/heads/main.zip) or clone this repository. Open PowerShell in the folder containing `install.py`.
 
 ```powershell
 python install.py
@@ -43,4 +43,4 @@ Start with a copy of a sample case. For example, ask: “Using the Abaqus server
 
 Review writes and repairs separately. CAESAR II analysis preparation is not a completed solve. Validate engineering results independently.
 
-[Contribute](CONTRIBUTING.md#english) · [Update source snapshots](docs/sync.md) · [Propose an integration](https://github.com/2859135131/Kris-Engineering-MCP-Public/issues/new?template=server.md) · [Release checklist and licensing](docs/release.md) · [Security](SECURITY.md)
+[Contribute](CONTRIBUTING.md#english) · [Update source snapshots](docs/sync.md) · [Propose an integration](https://github.com/2859135131/XJTU-Engineering-MCP-Public/issues/new?template=server.md) · [Release checklist and licensing](docs/release.md) · [Security](SECURITY.md)

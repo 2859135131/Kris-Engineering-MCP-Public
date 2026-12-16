@@ -4,7 +4,7 @@
 
 ## 推荐一个 MCP
 
-提交建议时不用上传代码。可以通过[收录建议](https://github.com/2859135131/Kris-Engineering-MCP-Public/issues/new?template=server.md)提供源码、用途、许可证、适用版本、写入风险和一条可复现的验证步骤。无需加入协作者名单。请通过 Fork 和 Pull Request 提交代码，由维护者审核。
+提交建议时不用上传代码。可以通过[收录建议](https://github.com/2859135131/XJTU-Engineering-MCP-Public/issues/new?template=server.md)提供源码、用途、许可证、适用版本、写入风险和一条可复现的验证步骤。无需加入协作者名单。请通过 Fork 和 Pull Request 提交代码，由维护者审核。
 
 ## 每种软件一个独立目录
 
@@ -43,7 +43,7 @@ EXAMPLE_OUTPUT_ROOT = "<separate-output-directory>"
 
 **Use a separate directory for each application.** Create a new direct child of `MCP/` for each new application, following the `MCP/<software>-MCP/` naming convention. Reuse its existing folder for updates. Keep the source, dependencies, tests, examples and documentation together. Applications must not share or nest folders. The installer checks catalog paths for duplicates without regard to case. Update the [source index](MCP/README.md) along with the catalog.
 
-Suggest a server through an [issue](https://github.com/2859135131/Kris-Engineering-MCP-Public/issues/new?template=server.md), or submit a pull request. Fork the project to propose changes. A maintainer reviews each pull request. Include a reviewed copy of source, tests, documentation and required notices under `MCP/<project>/`. Do not include nested Git repositories, submodules or virtual environments. See [upstream sync](docs/sync.md). Include license information, platform requirements, operations that write data and a safe verification procedure.
+Suggest a server through an [issue](https://github.com/2859135131/XJTU-Engineering-MCP-Public/issues/new?template=server.md), or submit a pull request. Fork the project to propose changes. A maintainer reviews each pull request. Include a reviewed copy of source, tests, documentation and required notices under `MCP/<project>/`. Do not include nested Git repositories, submodules or virtual environments. See [upstream sync](docs/sync.md). Include license information, platform requirements, operations that write data and a safe verification procedure.
 
 Add a unique lowercase ID, bilingual category, relative source path, GitHub repository and the full Git tree SHA of the bundled directory to [catalog.toml](catalog.toml). The installer currently expects Python 3.13, uv and stdio. Set `module` for a Python module, or omit it for a root-level `server.py`. Use placeholders for environment settings. Discuss new runtimes before implementation.
 

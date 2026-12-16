@@ -6,7 +6,7 @@
 
 需要从 Abaqus 的 ODB 导出应力云图，还是把 E3D 管线交给 CAESAR II 做分析准备？从下表选择对应的 MCP 服务即可，不必安装整套工具。
 
-> **七套服务 · 133 个工具** · 一个 ZIP 包含全部服务源码、示例和测试。工程软件及其许可证需要自行准备。COMSOL 和 Ansys 默认仅启用离线检查。
+> **八套服务 · 147 个工具** · 一个 ZIP 包含全部服务源码、示例和测试。工程软件及其许可证需要自行准备。COMSOL 和 Ansys 默认仅启用离线检查。
 
 ## 按工作选工具
 
@@ -15,6 +15,7 @@
 | 有限元分析 | [Abaqus](MCP/Abaqus-MCP) | 检查作业日志、网格和模态频率，统计 ODB 场变量，导出历程 CSV 与云图 | `abaqus` |
 | 多物理场 | [COMSOL Multiphysics](MCP/COMSOL-MCP) | 统计导出表，检查 MPH 模型、参数和解序列，按授权运行指定研究 | `comsol` |
 | 工程仿真 | [Ansys Workbench](MCP/ANSYS-MCP) | 检查工程系统和参数、核对平衡方程与网格细化趋势 | `ansys` |
+| 计算流体力学 | [Ansys Fluent](MCP/ANSYS-Fluent-MCP) | SpaceClaim 切域、Watertight 划网格、Fluent 求解、多工况扫参、流场绘图与质量诊断 | `ansys-fluent` |
 | 计算流体力学 | [STAR-CCM+](MCP/STAR-CCM-MCP) | 检查 SIM 报告、分析监测 CSV、导出历史帧与截面、修复绑定 | `starccm` |
 | 管道应力分析 | [CAESAR II](MCP/CAESAR-MCP) | 核对管道输入与工况，准备分析、读取已有结果 | `caesar-ii` |
 | 三维管道设计 | [AVEVA E3D](MCP/E3D-MCP) | 预演布管，导出交换包并离线统计管件 | `aveva-e3d` |

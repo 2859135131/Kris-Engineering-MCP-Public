@@ -9,6 +9,7 @@
 | [Abaqus](Abaqus-MCP/) | [src/abaqus_mcp/server.py](Abaqus-MCP/src/abaqus_mcp/server.py) · [网格与模态](Abaqus-MCP/docs/MESH_MODAL.md) | [本仓库](../README.md) |
 | [COMSOL Multiphysics](COMSOL-MCP/) | [server.py](COMSOL-MCP/server.py) | [本仓库](../README.md) |
 | [Ansys Workbench](ANSYS-MCP/) | [server.py](ANSYS-MCP/server.py) | [本仓库](../README.md) |
+| [Ansys Fluent](ANSYS-Fluent-MCP/) | [src/fluent_mcp/server.py](ANSYS-Fluent-MCP/src/fluent_mcp/server.py) | [本仓库](../README.md) |
 | [STAR-CCM+](STAR-CCM-MCP/) | [src/starccm_mcp/server.py](STAR-CCM-MCP/src/starccm_mcp/server.py) | [本仓库](../README.md) |
 | [CAESAR II](CAESAR-MCP/) | [server.py](CAESAR-MCP/server.py) | [本仓库](../README.md) |
 | [AVEVA E3D](E3D-MCP/) | [server.py](E3D-MCP/server.py) | [本仓库](../README.md) |

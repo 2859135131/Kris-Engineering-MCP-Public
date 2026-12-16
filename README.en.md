@@ -6,7 +6,7 @@ The code and documentation are available under the [MIT License](LICENSE). Third
 
 Each integration runs locally over stdio. The source trees, examples and tests are regular files. Personal report templates and sign-in credentials are not distributed.
 
-> **7 services · 133 tools.** Download all seven integrations in one ZIP. The installer does not supply engineering software, license files or access to project data. COMSOL and Ansys default to offline checks only.
+> **8 services · 147 tools.** Download all eight integrations in one ZIP. The installer does not supply engineering software, license files or access to project data. COMSOL and Ansys default to offline checks only.
 
 ## Choose a server
 
@@ -15,6 +15,7 @@ Each integration runs locally over stdio. The source trees, examples and tests a
 | Finite elements | [Abaqus](MCP/Abaqus-MCP) | Check job logs, mesh counts and modal frequencies, summarize ODB fields, export histories and contours | `abaqus` |
 | Multiphysics | [COMSOL Multiphysics](MCP/COMSOL-MCP) | Summarize tables, inspect MPH models, parameters and solution axes, optionally run one study | `comsol` |
 | Engineering simulation | [Ansys Workbench](MCP/ANSYS-MCP) | Inspect project systems and parameters; check balances and mesh refinement | `ansys` |
+| Computational fluid dynamics | [Ansys Fluent](MCP/ANSYS-Fluent-MCP) | Headless SpaceClaim domain prep, Watertight meshing, Fluent solving, parametric sweeps, plotting and diagnostics | `ansys-fluent` |
 | Computational fluid dynamics | [STAR-CCM+](MCP/STAR-CCM-MCP) | Analyze monitor CSVs, inspect SIM reports, export frames and sections, repair bindings | `starccm` |
 | Pipe stress | [CAESAR II](MCP/CAESAR-MCP) | Check inputs and load cases, prepare analyses and read existing results | `caesar-ii` |
 | 3D piping design | [AVEVA E3D](MCP/E3D-MCP) | Preview piping, export bundles and count explicit components offline | `aveva-e3d` |

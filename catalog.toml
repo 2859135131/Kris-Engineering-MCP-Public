@@ -78,3 +78,14 @@ revision = "b1b657aade62bac0114d156136996fc8b98e1bec"
 [solidworks.env]
 PYTHONUTF8 = "1"
 PYTHONUNBUFFERED = "1"
+
+[ansys-fluent]
+name = "Ansys Fluent"
+path = "MCP/ANSYS-Fluent-MCP"
+category = "计算流体力学 / Computational fluid dynamics"
+repo = "2859135131/XJTU-Engineering-MCP-Public"
+revision = "22c1f6c2ad137ae9fb172b54272573f69767a06f"
+module = "fluent_mcp.server"
+
+[ansys-fluent.env]
+ANSYS_FLUENT_MCP_RUNS_DIR = "<writable-runs-directory>"

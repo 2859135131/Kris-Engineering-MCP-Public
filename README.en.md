@@ -12,7 +12,7 @@ Each integration runs locally over stdio. The source trees, examples and tests a
 
 | Discipline | Server and source | What it does | Install ID |
 | :--- | :--- | :--- | :--- |
-| Finite elements | [Abaqus](MCP/Abaqus-MCP) | Check analysis logs, summarize ODB fields, export history CSVs and render Viewer contours | `abaqus` |
+| Finite elements | [Abaqus](MCP/Abaqus-MCP) | Check job logs, mesh counts and modal frequencies, summarize ODB fields, export histories and contours | `abaqus` |
 | Multiphysics | [COMSOL Multiphysics](MCP/COMSOL-MCP) | Summarize tables, inspect MPH models, parameters and solution axes, optionally run one study | `comsol` |
 | Engineering simulation | [Ansys Workbench](MCP/ANSYS-MCP) | Inspect project systems and parameters; check balances and mesh refinement | `ansys` |
 | Computational fluid dynamics | [STAR-CCM+](MCP/STAR-CCM-MCP) | Analyze monitor CSVs, inspect SIM reports, export frames and sections, repair bindings | `starccm` |

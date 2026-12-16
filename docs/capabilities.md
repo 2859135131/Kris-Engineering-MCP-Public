@@ -6,7 +6,7 @@
 
 | 软件 | 公开项目对照 | 总仓库本次补充 | 仍有差异 |
 | --- | --- | --- | --- |
-| Abaqus | [Abaqus-Control-MCP](https://github.com/Whfkl/Abaqus-Control-MCP) | [分析日志状态及 ODB 场变量极值](../MCP/Abaqus-MCP/README.md)，保留历程与云图导出 | 不连接 GUI、不执行任意脚本、不提交或终止作业 |
+| Abaqus | [Abaqus-Control-MCP](https://github.com/Whfkl/Abaqus-Control-MCP) | [分析日志、ODB 场变量极值、网格与模态频率](../MCP/Abaqus-MCP/README.md)，保留历程与云图导出 | 不连接 GUI、不执行任意脚本、不提交或终止作业 |
 | COMSOL | [COMSOL Multiphysics MCP](https://github.com/wjc9011/COMSOL_Multiphysics_MCP) | [导出表、模型、参数、解序列、指定研究](../MCP/COMSOL-MCP/) | 研究结果不写回模型，不提供通用脚本执行 |
 | Ansys | [Ansys Workbench MCP](https://github.com/hongwenwang36-eng/ANSYS-Workbench-mcp) | [系统、参数、平衡方程及网格细化检查](../MCP/ANSYS-MCP/) | 不是全套 Ansys 产品接口，不提交求解或修改项目 |
 | STAR-CCM+ | [starccm-mcp](https://github.com/RHerAle/starccm-mcp) 可读取部分版本 SIM 内的监测历史 | [分析导出的监测 CSV](../MCP/STAR-CCM-MCP/docs/TOOLS.md#监测量趋势) | 尚未直接解码 SIM 监测曲线；统计结果不是收敛判定 |
@@ -23,6 +23,6 @@
 
 ## 验证范围
 
-在独立目录安装总仓库副本后，用 MCP 客户端执行 `tools/list`：Abaqus 10 个，COMSOL 6 个，Ansys 4 个，STAR-CCM+ 14 个，E3D 36 个，SOLIDWORKS 15 个，CAESAR II 48 个，共 133 个。工具数只表示注册和发现成功。新增工具只使用合成数据和模拟接口验证，未验证商业软件实机运行或工程精度。
+在独立目录安装总仓库副本后，用 MCP 客户端执行 `tools/list`：Abaqus 11 个，COMSOL 6 个，Ansys 4 个，STAR-CCM+ 14 个，E3D 36 个，SOLIDWORKS 15 个，CAESAR II 48 个，共 134 个。工具数只表示注册和发现成功。Abaqus 的网格与模态摘要另用 2023 版实机验证，详见[验证范围](../MCP/Abaqus-MCP/docs/VALIDATION.md)。
 
 使用本机 Abaqus Python 创建合成 ODB，通过 MCP 分页列出位移和反力，核对反力 CSV 的全部样本和源文件字节。STAR 和 E3D 使用合成 CSV、交换包；STEP 使用 Open CASCADE 合成实体与独立曲面。测试不涉及真实工程、生产数据库或商业求解任务。

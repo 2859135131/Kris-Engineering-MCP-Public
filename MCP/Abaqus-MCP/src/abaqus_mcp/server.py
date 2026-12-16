@@ -39,6 +39,19 @@ def abaqus_inspect_odb(odb_path: str) -> dict:
 
 
 @mcp.tool(annotations={"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False})
+def abaqus_mesh_modal_summary(odb_path: str, step: str | None = None) -> dict:
+    """Queue saved instance mesh counts/types and real frequency-extraction modes.
+
+    Omit step to select the first FREQUENCY extraction step. Existing nonmodal
+    steps produce an empty modes list with a selection reason. Poll the job and
+    read its result. Near-zero thresholds are explicit numerical screening.
+    """
+    if step is not None and not step.strip():
+        raise ValueError("Supply the exact step name returned by abaqus_inspect_odb")
+    return manager().submit("mesh_modal_summary", odb_path, mesh={"step": step})
+
+
+@mcp.tool(annotations={"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False})
 def abaqus_monitor_analysis(filename: str, since: Annotated[FiniteFloat, Field(ge=0)] | None = None) -> dict:
     """Check bounded log tails by absolute .sta/.log path, optionally filtering by Unix mtime. Not live CAE status."""
     return monitor(manager().config, filename, since)

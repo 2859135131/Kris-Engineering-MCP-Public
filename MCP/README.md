@@ -6,7 +6,7 @@
 
 | 工具 | 本仓库服务入口 | 维护位置 |
 | --- | --- | --- |
-| [Abaqus](Abaqus-MCP/) | [src/abaqus_mcp/server.py](Abaqus-MCP/src/abaqus_mcp/server.py) | [本仓库](../README.md) |
+| [Abaqus](Abaqus-MCP/) | [src/abaqus_mcp/server.py](Abaqus-MCP/src/abaqus_mcp/server.py) · [网格与模态](Abaqus-MCP/docs/MESH_MODAL.md) | [本仓库](../README.md) |
 | [COMSOL Multiphysics](COMSOL-MCP/) | [server.py](COMSOL-MCP/server.py) | [本仓库](../README.md) |
 | [Ansys Workbench](ANSYS-MCP/) | [server.py](ANSYS-MCP/server.py) | [本仓库](../README.md) |
 | [STAR-CCM+](STAR-CCM-MCP/) | [src/starccm_mcp/server.py](STAR-CCM-MCP/src/starccm_mcp/server.py) | [本仓库](../README.md) |

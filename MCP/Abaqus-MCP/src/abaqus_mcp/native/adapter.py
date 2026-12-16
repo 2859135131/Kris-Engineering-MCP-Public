@@ -9,6 +9,7 @@ from __future__ import print_function
 import io
 import json
 import math
+import numbers
 import os
 import sys
 import traceback
@@ -84,6 +85,113 @@ def inspect(odb):
             "assembly_node_sets": list(assembly.nodeSets.keys()),
             "read_only": True,
             "units": "Abaqus stores no unit system. Interpret values using the model's consistent units."}
+
+
+def mesh_modal_summary(odb, options):
+    """Count the saved mesh and screen real natural-frequency extraction data.
+
+    Procedure metadata is required. A FREQUENCY domain alone also describes
+    steady-state output, and a MODAL domain can contain buckling results.
+    """
+    if set(options) - set(("step",)):
+        raise ValueError("Unsupported mesh/modal summary options")
+    requested = options.get("step")
+    try:
+        string_types = (basestring,)
+    except NameError:
+        string_types = (str,)
+    if requested is not None and (not isinstance(requested, string_types) or not requested.strip()):
+        raise ValueError("Supply an exact nonempty step name or null")
+    if requested is not None and requested not in odb.steps:
+        raise ValueError("Unknown step; inspect the ODB first")
+
+    instances = []
+    totals = {"instance_count": 0, "nodes": 0, "elements": 0, "element_types": {},
+              "scope": "Sum of saved instance meshes; assembly-only entities are excluded"}
+    for name in sorted(odb.rootAssembly.instances.keys()):
+        instance = odb.rootAssembly.instances[name]
+        types = {}
+        for element in instance.elements:
+            kind = str(element.type)
+            types[kind] = types.get(kind, 0) + 1
+        row = {"name": name, "nodes": len(instance.nodes), "elements": len(instance.elements),
+               "element_types": types}
+        instances.append(row)
+        totals["instance_count"] += 1
+        totals["nodes"] += row["nodes"]
+        totals["elements"] += row["elements"]
+        for kind, count in types.items():
+            totals["element_types"][kind] = totals["element_types"].get(kind, 0) + count
+
+    metadata = []
+    eligible = []
+    for name in odb.steps.keys():
+        item = odb.steps[name]
+        procedure = str(getattr(item, "procedure", ""))
+        keyword = procedure.strip().upper().split(",", 1)[0].strip()
+        if keyword.startswith("*"):
+            keyword = keyword[1:].strip()
+        domain = str(item.domain).strip().upper()
+        is_modal = keyword == "FREQUENCY" and domain in ("MODAL", "FREQUENCY")
+        metadata.append({"name": name, "procedure": procedure, "domain": domain,
+                         "is_frequency_extraction": is_modal, "saved_frames": len(item.frames)})
+        if is_modal:
+            eligible.append(name)
+    selected = requested if requested is not None else (eligible[0] if eligible else None)
+    if requested is not None:
+        selection = "requested_step" if requested in eligible else "requested_step_not_frequency_extraction"
+    else:
+        selection = "first_frequency_extraction_step" if selected is not None else "no_frequency_extraction_step"
+    modal = {"requested_step": requested, "selected_step": selected, "selection": selection,
+             "eligible_steps": eligible, "steps": metadata, "modes": [], "skipped_base_frames": [],
+             "procedure": None, "domain": None,
+             "saved_mode_frames": 0, "distinct_mode_numbers": 0, "frequency_range": None,
+             "frequency_units": "Cycles per model time unit; Hz only when that time unit is seconds"}
+    if selected is not None:
+        selected_metadata = next(row for row in metadata if row["name"] == selected)
+        modal.update(procedure=selected_metadata["procedure"], domain=selected_metadata["domain"])
+    if selected in eligible:
+        for index, frame in enumerate(odb.steps[selected].frames):
+            mode = getattr(frame, "mode", None)
+            if isinstance(mode, bool) or not isinstance(mode, numbers.Integral) or mode < 0:
+                raise ValueError("Saved mode number must be a nonnegative integer")
+            if mode == 0:
+                modal["skipped_base_frames"].append(index)
+                continue
+            try:
+                frequency = float(frame.frequency)
+            except (AttributeError, TypeError, ValueError, OverflowError):
+                raise ValueError("Saved modal frequency is missing or invalid")
+            if math.isnan(frequency) or math.isinf(frequency):
+                raise ValueError("Nonfinite saved modal frequency")
+            modal["modes"].append({"frame_index": index, "mode": int(mode), "frequency": frequency})
+
+    frequencies = [row["frequency"] for row in modal["modes"]]
+    # This is an explicit numerical screen, independent of any model or units.
+    absolute = 1e-6
+    relative = 1e-6
+    scale = max([abs(value) for value in frequencies] or [0.0])
+    threshold = max(absolute, relative * scale)
+    for row in modal["modes"]:
+        row["near_zero"] = abs(row["frequency"]) <= threshold
+        row["negative"] = row["frequency"] < 0
+    modal["saved_mode_frames"] = len(frequencies)
+    modal["distinct_mode_numbers"] = len(set(row["mode"] for row in modal["modes"]))
+    if frequencies:
+        modal["frequency_range"] = {"minimum": min(frequencies), "maximum": max(frequencies)}
+    modal["near_zero"] = {
+        "absolute_tolerance": absolute, "relative_tolerance": relative,
+        "scale": scale, "threshold": threshold,
+        "frame_count": sum(1 for row in modal["modes"] if row["near_zero"]),
+        "mode_numbers": sorted(set(row["mode"] for row in modal["modes"] if row["near_zero"])),
+        "exact_zero_frames": sum(1 for value in frequencies if value == 0),
+        "negative_frequency_frames": sum(1 for value in frequencies if value < 0),
+        "interpretation": "Numerical screening only; rigid-body modes, mechanisms and stability require model-specific review"}
+    return {"schema_version": 1, "instances": instances, "mesh_totals": totals,
+            "modal": modal, "read_only": True,
+            "limitations": ["Saved mesh counts and frequencies do not establish mesh quality or mesh convergence.",
+                            "Frequency extraction requires explicit FREQUENCY procedure metadata and a MODAL/FREQUENCY domain.",
+                            "Repeated saved mode numbers are retained as separate frame rows."]}
 
 
 def field_summary(odb, options):
@@ -192,7 +300,7 @@ def render(odb, request):
     from abaqus import session
     from abaqusConstants import (ON, OFF, PNG, COLOR, SOLID, CONTOURS_ON_DEF,
                                 CONTOURS_ON_UNDEF, INVARIANT, COMPONENT, SHADED,
-                                NONE, FEATURE, UNIFORM, NODAL, INTEGRATION_POINT,
+                                NONE, FEATURE, ALL, UNIFORM, NODAL, INTEGRATION_POINT,
                                 ELEMENT_NODAL, CENTROID, DEFAULT_MODEL)
     import visualization
     import displayGroupOdbToolset as display_group
@@ -252,7 +360,7 @@ def render(odb, request):
         viewport.odbDisplay.setPrimaryVariable(**arguments)
         viewport.odbDisplay.display.setValues(plotState=(CONTOURS_ON_DEF if item.get("deformed") else CONTOURS_ON_UNDEF,))
         viewport.odbDisplay.commonOptions.setValues(renderStyle=SHADED,
-            visibleEdges=FEATURE if item.get("show_edges") else NONE,
+            visibleEdges=ALL if item.get("mesh_edges") else (FEATURE if item.get("show_edges") else NONE),
             deformationScaling=UNIFORM, uniformScaleFactor=item.get("deformation_scale", 1.0))
         contour = {"numIntervals": item.get("intervals", 12)}
         if item.get("minimum") is None:
@@ -267,8 +375,23 @@ def render(odb, request):
             state=ON if item.get("show_state", True) else OFF,
             title=OFF, compass=OFF,
             legendTextColor="#000000", legendDecimalPlaces=3)
-        viewport.view.setValues(session.views[item.get("view", "Iso")])
+        view = item.get("view", "Iso")
+        viewport.view.setValues(session.views["Iso" if view == "IsoZ" else view])
         viewport.view.fitView()
+        if view == "IsoZ":
+            # Keep the fitted scale and target for translated and differently sized parts.
+            center = tuple(viewport.view.cameraTarget)
+            eye = tuple(viewport.view.cameraPosition)
+            distance = math.sqrt(math.fsum([(p - c) ** 2 for p, c in zip(eye, center)]))
+            direction = (1.0, -1.6, 0.93)
+            scale = distance / math.sqrt(math.fsum([v * v for v in direction]))
+            camera = tuple([c + scale * v for c, v in zip(center, direction)])
+            viewport.view.setValues(cameraPosition=camera, cameraTarget=center,
+                                    cameraUpVector=(0.0, 0.0, 1.0))
+            viewport.view.fitView()
+            if item.get("show_legend", True):
+                viewport.view.zoom(zoomFactor=0.85)
+                viewport.view.pan(xFraction=0.055, yFraction=-0.025)
         session.pngOptions.setValues(imageSize=(item.get("width", 1800), item.get("height", 1200)))
         base = os.path.join(request["output_dir"], item["name"])
         session.printToFile(fileName=base, format=PNG, canvasObjects=(viewport,))
@@ -277,6 +400,7 @@ def render(odb, request):
                         "frame_value": frame.frameValue, "step_total_time": step.totalTime,
                         "component": item.get("component"), "invariant": item.get("invariant"),
                         "position": str(position), "view": item.get("view", "Iso"),
+                        "mesh_edges": bool(item.get("mesh_edges")),
                         "deformed": bool(item.get("deformed")),
                         "minimum": item.get("minimum"), "maximum": item.get("maximum"),
                         "width": item.get("width", 1800), "height": item.get("height", 1200),
@@ -297,6 +421,8 @@ def main():
             result = inspect(odb)
         elif request["operation"] == "field_summary":
             result = field_summary(odb, request["field"])
+        elif request["operation"] == "mesh_modal_summary":
+            result = mesh_modal_summary(odb, request["mesh"])
         elif request["operation"] in ("list_history", "export_history"):
             result = history_result(odb, request)
         elif request["operation"] == "export":

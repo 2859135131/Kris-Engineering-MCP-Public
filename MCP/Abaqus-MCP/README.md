@@ -28,6 +28,7 @@ The process speaks MCP over standard input/output. Abaqus stdout and stderr go t
 | --- | --- |
 | `abaqus_doctor` | Launcher and input/output configuration |
 | `abaqus_inspect_odb` | Background inspection of steps, saved frames, fields, components, invariants and sets |
+| `abaqus_mesh_modal_summary` | Background per-instance mesh counts/types and saved natural-frequency extraction modes with an explicit near-zero screen |
 | `abaqus_field_summary` | Background count and extrema for a real scalar field or an exact component, without averaging |
 | `abaqus_monitor_analysis` | Offline analysis file evidence, distinct from the MCP postprocessing queue |
 | `abaqus_list_history_outputs` | Page through saved history regions and variables for one step |
@@ -38,6 +39,8 @@ The process speaks MCP over standard input/output. Abaqus stdout and stderr go t
 | `abaqus_read_job_result` | Metadata or verified PNG artifacts after completion |
 
 Always inspect an ODB first. Wait for `completed` or `failed` before reading results. Job submission alone does not establish that a figure was generated.
+
+**Mesh and modal summary.** Call `abaqus_mesh_modal_summary(odb_path, step=None)`, poll `abaqus_job_status`, then retrieve `abaqus_read_job_result`. The result counts nodes and each element type per saved instance. An omitted step selects the first real `*FREQUENCY` extraction step in ODB repository order. Existing nonmodal steps return an empty `modal.modes` list with a selection reason. Procedure metadata is required, so steady-state frequency sweeps and buckling steps remain excluded. Frequencies use the model's time unit. Near-zero flags include their numerical tolerances and carry no automatic rigid-body interpretation. See [the result schema and examples](docs/MESH_MODAL.md).
 
 **Field statistics.** Use `abaqus_field_summary(odb_path, step="Sample", variable="U", component="U2", frame=-1)` on saved data. Poll with `abaqus_job_status` and retrieve the summary with `abaqus_read_job_result`. Specify an exact component for vectors and tensors. Mixed positions, complex fields, nonfinite and empty data are rejected. No extrapolation or unit conversion.
 
@@ -80,7 +83,7 @@ For a temperature contour, use `variable="NT11"`. For von Mises stress, use `var
 
 `frame` is a zero-based saved frame index and supports negative indices. An omitted `step` selects the final step. `frame_value` in the result is relative to that step, while `step_total_time` gives its start time. Interpret time using the step's domain and analysis setup.
 
-Available views are `Iso`, `Front`, `Back`, `Top`, `Bottom`, `Left` and `Right`. Fixed minimum/maximum values make color scales comparable. The default is an undeformed, shaded contour with a white background and hidden element edges. Deformed plots use the explicit `deformation_scale`, defaulting to 1.
+For a Z-up isometric view choose `IsoZ`. Set `mesh_edges=true` to show all element edges. It takes precedence over the feature-edge setting. Other views are `Iso`, `Front`, `Back`, `Top`, `Bottom`, `Left` and `Right`. Fixed minimum/maximum values make color scales comparable. The default is an undeformed, shaded contour with a white background and hidden element edges. Deformed plots use the explicit `deformation_scale`, defaulting to 1.
 
 Use `element_sets` or `node_sets` for a display group. Assembly sets use their exact names. Instance sets use `INSTANCE.SETNAME`. Each figure resets the display group before applying its own selection.
 

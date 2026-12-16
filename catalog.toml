@@ -3,7 +3,7 @@ name = "Abaqus"
 path = "MCP/Abaqus-MCP"
 category = "有限元分析 / Finite elements"
 repo = "2859135131/XJTU-Engineering-MCP-Public"
-revision = "b94a1165a42017bb1e52819f87fb69e454bec14c"
+revision = "47ade77d257af70f926a43c8d8f932d476c89388"
 module = "abaqus_mcp.server"
 
 [abaqus.env]

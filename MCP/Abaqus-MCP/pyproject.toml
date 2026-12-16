@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "abaqus-mcp"
-version = "0.1.0"
+version = "0.2.0"
 description = "Read-only Abaqus ODB inspection and native Viewer figure export over MCP"
 readme = "README.md"
 requires-python = ">=3.11"

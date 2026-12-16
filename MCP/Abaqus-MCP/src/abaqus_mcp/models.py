@@ -16,7 +16,7 @@ class Contour(BaseModel):
     invariant: Literal["Mises", "Magnitude", "Max. Principal", "Min. Principal", "Mid. Principal", "Tresca", "Pressure", "Inv3"] | None = None
     component: str | None = Field(default=None, min_length=1, max_length=80)
     position: Literal["auto", "NODAL", "INTEGRATION_POINT", "ELEMENT_NODAL", "CENTROID"] = "auto"
-    view: Literal["Iso", "Front", "Back", "Top", "Bottom", "Left", "Right"] = "Iso"
+    view: Literal["Iso", "IsoZ", "Front", "Back", "Top", "Bottom", "Left", "Right"] = "Iso"
     deformed: bool = False
     deformation_scale: float = Field(default=1.0, ge=0, le=1e6, allow_inf_nan=False)
     minimum: float | None = Field(default=None, allow_inf_nan=False)
@@ -25,6 +25,7 @@ class Contour(BaseModel):
     width: int = Field(default=1800, ge=200, le=8192)
     height: int = Field(default=1200, ge=200, le=8192)
     show_edges: bool = False
+    mesh_edges: bool = False
     show_legend: bool = True
     show_triad: bool = True
     show_state: bool = True

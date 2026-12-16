@@ -26,6 +26,7 @@ async def smoke(odb: str | None, export: bool):
             tools = await client.list_tools()
             names = [tool.name for tool in tools.tools]
             assert set(names) == {"abaqus_doctor", "abaqus_inspect_odb", "abaqus_export_contours",
+                                  "abaqus_mesh_modal_summary",
                                   "abaqus_monitor_analysis", "abaqus_field_summary",
                                   "abaqus_list_history_outputs", "abaqus_export_history",
                                   "abaqus_export_plate_report", "abaqus_job_status", "abaqus_read_job_result"}

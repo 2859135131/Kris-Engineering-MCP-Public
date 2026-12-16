@@ -12,7 +12,7 @@
 
 | 领域 | 服务与源码 | 适用任务 | 安装 ID |
 | :--- | :--- | :--- | :--- |
-| 有限元分析 | [Abaqus](MCP/Abaqus-MCP) | 检查作业日志、统计 ODB 场变量、导出历程曲线 CSV 与 Viewer 云图 | `abaqus` |
+| 有限元分析 | [Abaqus](MCP/Abaqus-MCP) | 检查作业日志、网格和模态频率，统计 ODB 场变量，导出历程 CSV 与云图 | `abaqus` |
 | 多物理场 | [COMSOL Multiphysics](MCP/COMSOL-MCP) | 统计导出表，检查 MPH 模型、参数和解序列，按授权运行指定研究 | `comsol` |
 | 工程仿真 | [Ansys Workbench](MCP/ANSYS-MCP) | 检查工程系统和参数、核对平衡方程与网格细化趋势 | `ansys` |
 | 计算流体力学 | [STAR-CCM+](MCP/STAR-CCM-MCP) | 检查 SIM 报告、分析监测 CSV、导出历史帧与截面、修复绑定 | `starccm` |

@@ -23,7 +23,7 @@ def fingerprint(path: Path) -> dict:
 
 
 def launcher_arguments(executable: Path, operation: str, adapter: Path, request: Path) -> list[str] | str:
-    if operation in {"inspect", "list_history", "export_history", "field_summary"}:
+    if operation in {"inspect", "list_history", "export_history", "field_summary", "mesh_modal_summary"}:
         arguments = [str(executable), "python", str(adapter), str(request)]
     elif operation == "export":
         arguments = [str(executable), "viewer", "noGUI=" + str(adapter), "--", str(request)]
@@ -68,8 +68,9 @@ class JobManager:
         temporary.replace(target)
 
     def submit(self, operation: str, odb_path: str, figures: list[dict] | None = None,
-               include_power: bool = True, *, history: dict | None = None, field: dict | None = None) -> dict:
-        if operation not in {"inspect", "export", "plate_report", "list_history", "export_history", "field_summary"}:
+               include_power: bool = True, *, history: dict | None = None, field: dict | None = None,
+               mesh: dict | None = None) -> dict:
+        if operation not in {"inspect", "export", "plate_report", "list_history", "export_history", "field_summary", "mesh_modal_summary"}:
             raise ValueError("Unknown operation")
         source = self.config.input_odb(odb_path)
         executable = self.config.require_executable()
@@ -81,6 +82,8 @@ class JobManager:
             request["history"] = history
         if field is not None:
             request["field"] = field
+        if mesh is not None:
+            request["mesh"] = mesh
         if operation == "plate_report":
             request.update(abaqus_executable=str(executable), include_power=include_power,
                            timeout_seconds=self.config.timeout_seconds)
